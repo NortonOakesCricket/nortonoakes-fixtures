@@ -1,0 +1,413 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Norton Oakes CC//Fixtures 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Norton Oakes CC 2027 home games
+X-WR-TIMEZONE:Europe/London
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2xi-2027-md01@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270417T130000
+DTEND;TZID=Europe/London:20270417T190000
+SUMMARY:Senior : 2XI v Norton Woodseats 2nd XI (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 2XI v Norton Woodseats 2nd XI (Home)\nSenior Secti
+ on Division 8 South\, matchday 1\n\n📍 Norton Oakes Cricket Club\, Oakes
+  Park\, Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.go
+ ogle.com/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttp
+ s://maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20C
+ lub\n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com/value.added
+ .kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-md02@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270424T120000
+DTEND;TZID=Europe/London:20270424T190000
+SUMMARY:Senior : 1XI v Monk Bretton (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 1XI v Monk Bretton (Home)\nPremier Section Divisio
+ n 1\, matchday 2\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemswort
+ h Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps/se
+ arch/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.apple.c
+ om/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\nWHAT3WORD
+ S  ///value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:2xi-2027-md03@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270501T130000
+DTEND;TZID=Europe/London:20270501T190000
+SUMMARY:Senior : 2XI v Whiston Forge 2nd XI (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 2XI v Whiston Forge 2nd XI (Home)\nSenior Section 
+ Division 8 South\, matchday 3\n\n📍 Norton Oakes Cricket Club\, Oakes Pa
+ rk\, Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.googl
+ e.com/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps:/
+ /maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club
+ \n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com/value.added.ke
+ pt
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-md04@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270508T120000
+DTEND;TZID=Europe/London:20270508T190000
+SUMMARY:Senior : 1XI v Whitley Hall 2nd XI (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 1XI v Whitley Hall 2nd XI (Home)\nPremier Section 
+ Division 1\, matchday 4\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, H
+ emsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/
+ maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.
+ apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\nWH
+ AT3WORDS  ///value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-md05@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270515T120000
+DTEND;TZID=Europe/London:20270515T190000
+SUMMARY:Senior : 1XI v Oughtibridge War Memorial (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 1XI v Oughtibridge War Memorial (Home)\nPremier Se
+ ction Division 1\, matchday 5\n\n📍 Norton Oakes Cricket Club\, Oakes Pa
+ rk\, Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.googl
+ e.com/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps:/
+ /maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club
+ \n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com/value.added.ke
+ pt
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:2xi-2027-md06@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270522T130000
+DTEND;TZID=Europe/London:20270522T190000
+SUMMARY:Senior : 2XI v Hallam 4th XI (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 2XI v Hallam 4th XI (Home)\nSenior Section Divisio
+ n 8 South\, matchday 6\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, He
+ msworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/m
+ aps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.a
+ pple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\nWHA
+ T3WORDS  ///value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-md07@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270529T120000
+DTEND;TZID=Europe/London:20270529T190000
+SUMMARY:Senior : 1XI v Sheffield Collegiate 3rd XI (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 1XI v Sheffield Collegiate 3rd XI (Home)\nPremier 
+ Section Division 1\, matchday 7\n\n📍 Norton Oakes Cricket Club\, Oakes 
+ Park\, Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.goo
+ gle.com/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps
+ ://maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Cl
+ ub\n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com/value.added.
+ kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:2xi-2027-md08@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270605T130000
+DTEND;TZID=Europe/London:20270605T190000
+SUMMARY:Senior : 2XI v Frecheville Community 2nd XI (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 2XI v Frecheville Community 2nd XI (Home)\nSenior 
+ Section Division 8 South\, matchday 8\n\n📍 Norton Oakes Cricket Club\, 
+ Oakes Park\, Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://w
+ ww.google.com/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\
+ nhttps://maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricke
+ t%20Club\n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com/value.
+ added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-md10@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270619T120000
+DTEND;TZID=Europe/London:20270619T190000
+SUMMARY:Senior : 1XI v Treeton (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 1XI v Treeton (Home)\nPremier Section Division 1\,
+  matchday 10\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Ro
+ ad\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps/search
+ /?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.apple.com/?
+ ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\nWHAT3WORDS  /
+ //value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:2xi-2027-md11@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270626T130000
+DTEND;TZID=Europe/London:20270626T190000
+SUMMARY:Senior : 2XI v Wickersley Old Village 3rd XI (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 2XI v Wickersley Old Village 3rd XI (Home)\nSenior
+  Section Division 8 South\, matchday 11\n\n📍 Norton Oakes Cricket Club\
+ , Oakes Park\, Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps:/
+ /www.google.com/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAP
+ S\nhttps://maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cric
+ ket%20Club\n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com/valu
+ e.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-md12@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270703T120000
+DTEND;TZID=Europe/London:20270703T190000
+SUMMARY:Senior : 1XI v Parkhead (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 1XI v Parkhead (Home)\nPremier Section Division 1\
+ , matchday 12\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemsworth R
+ oad\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps/searc
+ h/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.apple.com/
+ ?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\nWHAT3WORDS  
+ ///value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:2xi-2027-md13@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270710T130000
+DTEND;TZID=Europe/London:20270710T190000
+SUMMARY:Senior : 2XI v Tickhill 3rd XI (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 2XI v Tickhill 3rd XI (Home)\nSenior Section Divis
+ ion 8 South\, matchday 13\n\n📍 Norton Oakes Cricket Club\, Oakes Park\,
+  Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.co
+ m/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://map
+ s.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\n
+ WHAT3WORDS  ///value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-md14@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270717T120000
+DTEND;TZID=Europe/London:20270717T190000
+SUMMARY:Senior : 1XI v Cawthorne 2nd XI (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 1XI v Cawthorne 2nd XI (Home)\nPremier Section Div
+ ision 1\, matchday 14\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hem
+ sworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/ma
+ ps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.ap
+ ple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\nWHAT
+ 3WORDS  ///value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:2xi-2027-md15@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270724T130000
+DTEND;TZID=Europe/London:20270724T190000
+SUMMARY:Senior : 2XI v Sheffield Transport 2nd XI (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 2XI v Sheffield Transport 2nd XI (Home)\nSenior Se
+ ction Division 8 South\, matchday 15\n\n📍 Norton Oakes Cricket Club\, O
+ akes Park\, Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://ww
+ w.google.com/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\n
+ https://maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket
+ %20Club\n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com/value.a
+ dded.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:2xi-2027-md16@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270731T130000
+DTEND;TZID=Europe/London:20270731T190000
+SUMMARY:Senior : 2XI v De La Salle (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 2XI v De La Salle (Home)\nSenior Section Division 
+ 8 South\, matchday 16\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hem
+ sworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/ma
+ ps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.ap
+ ple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\nWHAT
+ 3WORDS  ///value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-md17@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270807T120000
+DTEND;TZID=Europe/London:20270807T190000
+SUMMARY:Senior : 1XI v Houghton Main (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 1XI v Houghton Main (Home)\nPremier Section Divisi
+ on 1\, matchday 17\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemswo
+ rth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps/
+ search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.apple
+ .com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\nWHAT3WO
+ RDS  ///value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:2xi-2027-md18@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270814T130000
+DTEND;TZID=Europe/London:20270814T190000
+SUMMARY:Senior : 2XI v Sheffield Centralians 2nd XI (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 2XI v Sheffield Centralians 2nd XI (Home)\nSenior 
+ Section Division 8 South\, matchday 18\n\n📍 Norton Oakes Cricket Club\,
+  Oakes Park\, Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://
+ www.google.com/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS
+ \nhttps://maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Crick
+ et%20Club\n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com/value
+ .added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-md19@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270821T120000
+DTEND;TZID=Europe/London:20270821T190000
+SUMMARY:Senior : 1XI v Thorpe Hesley & High Green (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 1XI v Thorpe Hesley & High Green (Home)\nPremier S
+ ection Division 1\, matchday 19\n\n📍 Norton Oakes Cricket Club\, Oakes 
+ Park\, Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.goo
+ gle.com/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps
+ ://maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Cl
+ ub\n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com/value.added.
+ kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-md20@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270828T120000
+DTEND;TZID=Europe/London:20270828T190000
+SUMMARY:Senior : 1XI v Conisbrough (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 1XI v Conisbrough (Home)\nPremier Section Division
+  1\, matchday 20\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemswort
+ h Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps/se
+ arch/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.apple.c
+ om/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\nWHAT3WORD
+ S  ///value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:2xi-2027-md21@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270904T130000
+DTEND;TZID=Europe/London:20270904T190000
+SUMMARY:Senior : 2XI v Sheffield University Staff 2nd XI (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 2XI v Sheffield University Staff 2nd XI (Home)\nSe
+ nior Section Division 8 South\, matchday 21\n\n📍 Norton Oakes Cricket C
+ lub\, Oakes Park\, Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhtt
+ ps://www.google.com/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE
+  MAPS\nhttps://maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20
+ Cricket%20Club\n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com/
+ value.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-md22@nortonoakescc
+DTSTAMP:20261217T203756Z
+DTSTART;TZID=Europe/London:20270911T120000
+DTEND;TZID=Europe/London:20270911T190000
+SUMMARY:Senior : 1XI v Frickley Colliery (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
+ d\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes 1XI v Frickley Colliery (Home)\nPremier Section Di
+ vision 1\, matchday 22\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, He
+ msworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/m
+ aps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.a
+ pple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\nWHA
+ T3WORDS  ///value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

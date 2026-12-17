@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Norton Oakes CC 2027 fixtures calendar</title>
+<title>Norton Oakes CC 2027 fixtures calendars</title>
 <style>
   :root { --navy:#1b2a4a; --lav:#b9aee0; --bg:#f6f5fb; }
   * { box-sizing:border-box; }
@@ -12,63 +12,90 @@
   header h1 { margin:0 0 4px; font-size:1.5rem; }
   header p { margin:0; color:var(--lav); }
   main { max-width:620px; margin:0 auto; padding:20px; }
-  .card { background:#fff; border-radius:14px; padding:20px; margin:0 0 18px; box-shadow:0 1px 4px rgba(27,42,74,.12); }
-  .card h2 { margin:0 0 4px; font-size:1.2rem; color:var(--navy); }
-  .card p { margin:0 0 14px; color:#4a4a5e; font-size:.95rem; }
-  a.btn { display:block; text-align:center; text-decoration:none; font-weight:600; padding:14px 16px; border-radius:10px; margin:0 0 10px; font-size:1rem; }
+  details.sec { background:#fff; border-radius:14px; margin:0 0 14px; box-shadow:0 1px 4px rgba(27,42,74,.12); overflow:hidden; }
+  details.sec > summary { list-style:none; cursor:pointer; padding:18px 20px; font-size:1.2rem; font-weight:700; color:var(--navy); display:flex; justify-content:space-between; align-items:center; }
+  details.sec > summary::-webkit-details-marker { display:none; }
+  details.sec > summary::after { content:"+"; font-size:1.6rem; color:var(--lav); line-height:1; }
+  details.sec[open] > summary::after { content:"\2212"; }
+  details.sec[open] > summary { border-bottom:1px solid var(--bg); }
+  .body { padding:6px 20px 12px; }
+  .blurb { color:#4a4a5e; font-size:.92rem; margin:12px 0 4px; }
+  .team { padding:14px 0 6px; border-bottom:1px solid var(--bg); }
+  .team:last-child { border-bottom:0; }
+  .team h3 { margin:0 0 2px; font-size:1.05rem; color:var(--navy); }
+  .team p { margin:0 0 12px; color:#4a4a5e; font-size:.92rem; }
+  .soon p { font-style:italic; }
+  a.btn { display:block; text-align:center; text-decoration:none; font-weight:600; padding:13px 16px; border-radius:10px; margin:0 0 10px; font-size:1rem; }
   a.apple { background:var(--navy); color:#fff; }
   a.google { background:#fff; color:var(--navy); border:2px solid var(--navy); }
-  details { margin-top:6px; font-size:.9rem; color:#4a4a5e; }
-  summary { cursor:pointer; color:var(--navy); font-weight:600; }
-  code { display:block; word-break:break-all; background:var(--bg); padding:8px; border-radius:6px; margin-top:6px; font-size:.82rem; }
+  details.addr { margin:0 0 10px; font-size:.88rem; color:#4a4a5e; }
+  details.addr summary { cursor:pointer; color:var(--navy); font-weight:600; }
+  code { display:block; word-break:break-all; background:var(--bg); padding:8px; border-radius:6px; margin-top:6px; font-size:.8rem; }
   .note { font-size:.88rem; color:#4a4a5e; }
 </style>
 </head>
 <body>
 <header>
   <h1>Norton Oakes CC</h1>
-  <p>2027 fixtures calendar</p>
+  <p>2027 fixtures calendars</p>
 </header>
 <main>
-
-  <div class="card">
-    <h2>Whole club</h2>
-    <p>Every team in one calendar. Each game is titled Section : Team, so you can see which side is playing.</p>
-    <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/club-2027.ics">Add to iPhone, iPad or Mac calendar</a>
-    <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2Fclub-2027.ics">Add to Google Calendar (Android or computer)</a>
-    <details>
-      <summary>Other calendar apps</summary>
-      Copy this address and use "subscribe to calendar" or "add from URL":
-      <code>https://nortonoakescricket.github.io/nortonoakes-fixtures/club-2027.ics</code>
-    </details>
-  </div>
-
-  <div class="card">
-    <h2>1st XI</h2>
-    <p>Premier Section Division 1. Games and warm-up meets, with ground addresses and map links.</p>
-    <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/1xi-2027.ics">Add to iPhone, iPad or Mac calendar</a>
-    <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2F1xi-2027.ics">Add to Google Calendar (Android or computer)</a>
-    <details>
-      <summary>Other calendar apps</summary>
-      Copy this address and use "subscribe to calendar" or "add from URL":
-      <code>https://nortonoakescricket.github.io/nortonoakes-fixtures/1xi-2027.ics</code>
-    </details>
-  </div>
-
-  <div class="card">
-    <h2>2nd XI</h2>
-    <p>Senior Section Division 8 South. Games and warm-up meets, with ground addresses and map links.</p>
-    <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/2xi-2027.ics">Add to iPhone, iPad or Mac calendar</a>
-    <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2F2xi-2027.ics">Add to Google Calendar (Android or computer)</a>
-    <details>
-      <summary>Other calendar apps</summary>
-      Copy this address and use "subscribe to calendar" or "add from URL":
-      <code>https://nortonoakescricket.github.io/nortonoakes-fixtures/2xi-2027.ics</code>
-    </details>
-  </div>
+  <details class="sec" open>
+    <summary>Club</summary>
+    <div class="body">
+      <p class="blurb">Calendars covering the whole club.</p>
+      <div class="team">
+        <h3>Whole club</h3>
+        <p>Every team in one calendar, games only. Each game is titled Section : Team.</p>
+        <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/club-2027.ics">Add to iPhone, iPad or Mac calendar</a>
+        <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2Fclub-2027.ics">Add to Google Calendar (Android or computer)</a>
+        <details class="addr"><summary>Other calendar apps</summary>Copy this address and use "subscribe to calendar" or "add from URL":<code>https://nortonoakescricket.github.io/nortonoakes-fixtures/club-2027.ics</code></details>
+      </div>
+      <div class="team">
+        <h3>Home games only</h3>
+        <p>Every home game across the club, games only.</p>
+        <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/home-2027.ics">Add to iPhone, iPad or Mac calendar</a>
+        <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2Fhome-2027.ics">Add to Google Calendar (Android or computer)</a>
+        <details class="addr"><summary>Other calendar apps</summary>Copy this address and use "subscribe to calendar" or "add from URL":<code>https://nortonoakescricket.github.io/nortonoakes-fixtures/home-2027.ics</code></details>
+      </div>
+    </div>
+  </details>
+  <details class="sec">
+    <summary>Senior</summary>
+    <div class="body">
+      <p class="blurb">Senior sides. Sunday 1st XI to follow.</p>
+      <div class="team">
+        <h3>1st XI</h3>
+        <p>Premier Section Division 1. Games and Meet events, with ground addresses and map links.</p>
+        <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/1xi-2027.ics">Add to iPhone, iPad or Mac calendar</a>
+        <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2F1xi-2027.ics">Add to Google Calendar (Android or computer)</a>
+        <details class="addr"><summary>Other calendar apps</summary>Copy this address and use "subscribe to calendar" or "add from URL":<code>https://nortonoakescricket.github.io/nortonoakes-fixtures/1xi-2027.ics</code></details>
+      </div>
+      <div class="team">
+        <h3>2nd XI</h3>
+        <p>Senior Section Division 8 South. Games and Meet events, with ground addresses and map links.</p>
+        <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/2xi-2027.ics">Add to iPhone, iPad or Mac calendar</a>
+        <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2F2xi-2027.ics">Add to Google Calendar (Android or computer)</a>
+        <details class="addr"><summary>Other calendar apps</summary>Copy this address and use "subscribe to calendar" or "add from URL":<code>https://nortonoakescricket.github.io/nortonoakes-fixtures/2xi-2027.ics</code></details>
+      </div>
+    </div>
+  </details>
+  <details class="sec">
+    <summary>W&amp;G</summary>
+    <div class="body">
+      <p class="blurb">Women and Girls sides.</p>
+      <div class="team soon"><p>Calendars for these teams will be added once their 2027 fixtures and grounds are confirmed.</p></div>
+    </div>
+  </details>
+  <details class="sec">
+    <summary>Junior</summary>
+    <div class="body">
+      <p class="blurb">Junior sides.</p>
+      <div class="team soon"><p>Calendars for these teams will be added once their 2027 fixtures and grounds are confirmed.</p></div>
+    </div>
+  </details>
 
   <p class="note">If fixtures change, your calendar updates by itself. Apple calendars usually refresh within a few hours. Google Calendar can take up to a day. Provisional games are marked TBC until confirmed.</p>
-
 </main>
 </body>
 </html>
