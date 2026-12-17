@@ -24,14 +24,14 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2xi-2027-md01-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270417T114500
 DTEND;TZID=Europe/London:20270417T130000
-SUMMARY:Senior : 2XI meet v Norton Woodseats 2nd XI (H)
+SUMMARY:Senior : 2XI Meet v Norton Woodseats 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Norton Woodseats 2nd XI (Home)\nMa
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Norton Woodseats 2nd XI (Home)\nMa
  tch starts 13:00\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemswort
  h Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps/se
  arch/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.apple.c
@@ -42,7 +42,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md01@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270417T130000
 DTEND;TZID=Europe/London:20270417T190000
 SUMMARY:Senior : 2XI v Norton Woodseats 2nd XI (H)
@@ -61,15 +61,15 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md02-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270424T120000
 DTEND;TZID=Europe/London:20270424T130000
-SUMMARY:TBC Senior : 2XI meet v Tickhill 3rd XI (A)
+SUMMARY:TBC Senior : 2XI Meet v Tickhill 3rd XI (A)
 LOCATION:Worksop College\, The Club House\, Cuthbert's Avenue\, Worksop\, S
  80 3AP
 GEO:53.2895338;-1.10349621
 DESCRIPTION:TBC: marked 'Will need rearranging' in the YCSPL 2027 provision
- al fixtures. Date may change.\n\n2XI meet: Norton Oakes 2XI v Tickhill 3rd
+ al fixtures. Date may change.\n\n2XI Meet: Norton Oakes 2XI v Tickhill 3rd
   XI (Away)\nMatch starts 13:00\n\n📍 Worksop College\, The Club House\, 
  Cuthbert's Avenue\, Worksop\, S80 3AP\n\nGOOGLE MAPS\nhttps://www.google.c
  om/maps/search/?api=1&query=53.2895338\,-1.10349621\n\nAPPLE MAPS\nhttps:/
@@ -81,7 +81,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md02@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270424T130000
 DTEND;TZID=Europe/London:20270424T190000
 SUMMARY:TBC Senior : 2XI v Tickhill 3rd XI (A)
@@ -101,14 +101,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md03-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270501T114500
 DTEND;TZID=Europe/London:20270501T130000
-SUMMARY:Senior : 2XI meet v Whiston Forge 2nd XI (H)
+SUMMARY:Senior : 2XI Meet v Whiston Forge 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Whiston Forge 2nd XI (Home)\nMatch
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Whiston Forge 2nd XI (Home)\nMatch
   starts 13:00\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemsworth R
  oad\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps/searc
  h/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.apple.com/
@@ -119,7 +119,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md03@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270501T130000
 DTEND;TZID=Europe/London:20270501T190000
 SUMMARY:Senior : 2XI v Whiston Forge 2nd XI (H)
@@ -138,14 +138,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md04-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270508T120000
 DTEND;TZID=Europe/London:20270508T130000
-SUMMARY:Senior : 2XI meet v Sheffield Transport 2nd XI (A)
+SUMMARY:Senior : 2XI Meet v Sheffield Transport 2nd XI (A)
 LOCATION:Sheffield Transport Sports Club\, Greenhill Main Road\, Meadowhead
  \, Sheffield\, S8 7RH
 GEO:53.32589906;-1.47641825
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Sheffield Transport 2nd XI (Away)\
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Sheffield Transport 2nd XI (Away)\
  nMatch starts 13:00\n\n📍 Sheffield Transport Sports Club\, Greenhill Ma
  in Road\, Meadowhead\, Sheffield\, S8 7RH\n\nGOOGLE MAPS\nhttps://www.goog
  le.com/maps/search/?api=1&query=53.32589906\,-1.47641825\n\nAPPLE MAPS\nht
@@ -157,7 +157,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md04@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270508T130000
 DTEND;TZID=Europe/London:20270508T190000
 SUMMARY:Senior : 2XI v Sheffield Transport 2nd XI (A)
@@ -176,13 +176,13 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md05-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270515T120000
 DTEND;TZID=Europe/London:20270515T130000
-SUMMARY:Senior : 2XI meet v De La Salle (A)
+SUMMARY:Senior : 2XI Meet v De La Salle (A)
 LOCATION:Beauchief Hall\, Beauchief\, Sheffield\, S8 7BA
 GEO:53.3297725;-1.5090886
-DESCRIPTION:2XI meet: Norton Oakes 2XI v De La Salle (Away)\nMatch starts 1
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v De La Salle (Away)\nMatch starts 1
  3:00\n\n📍 Beauchief Hall\, Beauchief\, Sheffield\, S8 7BA\n\nGOOGLE MAP
  S\nhttps://www.google.com/maps/search/?api=1&query=53.3297725\,-1.5090886\
  n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.3297725\,-1.5090886&q=Beauchi
@@ -193,7 +193,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md05@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270515T130000
 DTEND;TZID=Europe/London:20270515T190000
 SUMMARY:Senior : 2XI v De La Salle (A)
@@ -210,14 +210,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md06-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270522T114500
 DTEND;TZID=Europe/London:20270522T130000
-SUMMARY:Senior : 2XI meet v Hallam 4th XI (H)
+SUMMARY:Senior : 2XI Meet v Hallam 4th XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Hallam 4th XI (Home)\nMatch starts
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Hallam 4th XI (Home)\nMatch starts
   13:00\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, S
  heffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps/search/?api=
  1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.
@@ -228,7 +228,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md06@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270522T130000
 DTEND;TZID=Europe/London:20270522T190000
 SUMMARY:Senior : 2XI v Hallam 4th XI (H)
@@ -246,13 +246,13 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md07-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270529T120000
 DTEND;TZID=Europe/London:20270529T130000
-SUMMARY:Senior : 2XI meet v Sheffield Centralians 2nd XI (A)
+SUMMARY:Senior : 2XI Meet v Sheffield Centralians 2nd XI (A)
 LOCATION:Olive Grove Sports Club\, Heeley Bank Road\, Sheffield\, S2 3GG
 GEO:53.36479776;-1.46287318
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Sheffield Centralians 2nd XI (Away
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Sheffield Centralians 2nd XI (Away
  )\nMatch starts 13:00\n\n📍 Olive Grove Sports Club\, Heeley Bank Road\,
   Sheffield\, S2 3GG\n\nGOOGLE MAPS\nhttps://www.google.com/maps/search/?ap
  i=1&query=53.36479776\,-1.46287318\n\nAPPLE MAPS\nhttps://maps.apple.com/?
@@ -263,7 +263,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md07@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270529T130000
 DTEND;TZID=Europe/London:20270529T190000
 SUMMARY:Senior : 2XI v Sheffield Centralians 2nd XI (A)
@@ -281,14 +281,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md08-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270605T114500
 DTEND;TZID=Europe/London:20270605T130000
-SUMMARY:Senior : 2XI meet v Frecheville Community 2nd XI (H)
+SUMMARY:Senior : 2XI Meet v Frecheville Community 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Frecheville Community 2nd XI (Home
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Frecheville Community 2nd XI (Home
  )\nMatch starts 13:00\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hem
  sworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/ma
  ps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.ap
@@ -299,7 +299,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md08@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270605T130000
 DTEND;TZID=Europe/London:20270605T190000
 SUMMARY:Senior : 2XI v Frecheville Community 2nd XI (H)
@@ -318,14 +318,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md10-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270619T120000
 DTEND;TZID=Europe/London:20270619T130000
-SUMMARY:Senior : 2XI meet v Sheffield University Staff 2nd XI (A)
+SUMMARY:Senior : 2XI Meet v Sheffield University Staff 2nd XI (A)
 LOCATION:Norton Playing Fields\, Warminster Road\, Norton\, Sheffield\, S8 
  8PS
 GEO:53.34118619;-1.46551997
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Sheffield University Staff 2nd XI 
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Sheffield University Staff 2nd XI 
  (Away)\nMatch starts 13:00\n\n📍 Norton Playing Fields\, Warminster Road
  \, Norton\, Sheffield\, S8 8PS\n\nGOOGLE MAPS\nhttps://www.google.com/maps
  /search/?api=1&query=53.34118619\,-1.46551997\n\nAPPLE MAPS\nhttps://maps.
@@ -336,7 +336,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md10@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270619T130000
 DTEND;TZID=Europe/London:20270619T190000
 SUMMARY:Senior : 2XI v Sheffield University Staff 2nd XI (A)
@@ -355,14 +355,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md11-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270626T114500
 DTEND;TZID=Europe/London:20270626T130000
-SUMMARY:Senior : 2XI meet v Wickersley Old Village 3rd XI (H)
+SUMMARY:Senior : 2XI Meet v Wickersley Old Village 3rd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Wickersley Old Village 3rd XI (Hom
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Wickersley Old Village 3rd XI (Hom
  e)\nMatch starts 13:00\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, He
  msworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/m
  aps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.a
@@ -373,7 +373,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md11@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270626T130000
 DTEND;TZID=Europe/London:20270626T190000
 SUMMARY:Senior : 2XI v Wickersley Old Village 3rd XI (H)
@@ -392,13 +392,13 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md12-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270703T120000
 DTEND;TZID=Europe/London:20270703T130000
-SUMMARY:Senior : 2XI meet v Norton Woodseats 2nd XI (A)
+SUMMARY:Senior : 2XI Meet v Norton Woodseats 2nd XI (A)
 LOCATION:Matthews Lane\, Norton Woodseats\, Sheffield\, S8 8JS
 GEO:53.33814741;-1.45802849
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Norton Woodseats 2nd XI (Away)\nMa
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Norton Woodseats 2nd XI (Away)\nMa
  tch starts 13:00\n\n📍 Matthews Lane\, Norton Woodseats\, Sheffield\, S8
   8JS\n\nGOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.33
  814741\,-1.45802849\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.33814741\
@@ -409,7 +409,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md12@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270703T130000
 DTEND;TZID=Europe/London:20270703T190000
 SUMMARY:Senior : 2XI v Norton Woodseats 2nd XI (A)
@@ -426,14 +426,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md13-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270710T114500
 DTEND;TZID=Europe/London:20270710T130000
-SUMMARY:Senior : 2XI meet v Tickhill 3rd XI (H)
+SUMMARY:Senior : 2XI Meet v Tickhill 3rd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Tickhill 3rd XI (Home)\nMatch star
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Tickhill 3rd XI (Home)\nMatch star
  ts 13:00\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\,
   Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps/search/?ap
  i=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=5
@@ -444,7 +444,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md13@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270710T130000
 DTEND;TZID=Europe/London:20270710T190000
 SUMMARY:Senior : 2XI v Tickhill 3rd XI (H)
@@ -462,14 +462,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md14-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270717T120000
 DTEND;TZID=Europe/London:20270717T130000
-SUMMARY:Senior : 2XI meet v Whiston Forge 2nd XI (A)
+SUMMARY:Senior : 2XI Meet v Whiston Forge 2nd XI (A)
 LOCATION:Whiston Forge CC\, Guilthwaite Hill\, Pleasley Road\, Whiston\, Ro
  therham\, S60 4HQ
 GEO:53.40251431;-1.32751441
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Whiston Forge 2nd XI (Away)\nMatch
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Whiston Forge 2nd XI (Away)\nMatch
   starts 13:00\n\n📍 Whiston Forge CC\, Guilthwaite Hill\, Pleasley Road\
  , Whiston\, Rotherham\, S60 4HQ\n\nGOOGLE MAPS\nhttps://www.google.com/map
  s/search/?api=1&query=53.40251431\,-1.32751441\n\nAPPLE MAPS\nhttps://maps
@@ -480,7 +480,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md14@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270717T130000
 DTEND;TZID=Europe/London:20270717T190000
 SUMMARY:Senior : 2XI v Whiston Forge 2nd XI (A)
@@ -499,14 +499,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md15-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270724T114500
 DTEND;TZID=Europe/London:20270724T130000
-SUMMARY:Senior : 2XI meet v Sheffield Transport 2nd XI (H)
+SUMMARY:Senior : 2XI Meet v Sheffield Transport 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Sheffield Transport 2nd XI (Home)\
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Sheffield Transport 2nd XI (Home)\
  nMatch starts 13:00\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemsw
  orth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps
  /search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.appl
@@ -517,7 +517,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md15@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270724T130000
 DTEND;TZID=Europe/London:20270724T190000
 SUMMARY:Senior : 2XI v Sheffield Transport 2nd XI (H)
@@ -536,14 +536,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md16-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270731T114500
 DTEND;TZID=Europe/London:20270731T130000
-SUMMARY:Senior : 2XI meet v De La Salle (H)
+SUMMARY:Senior : 2XI Meet v De La Salle (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
-DESCRIPTION:2XI meet: Norton Oakes 2XI v De La Salle (Home)\nMatch starts 1
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v De La Salle (Home)\nMatch starts 1
  3:00\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, She
  ffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&
  query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.33
@@ -554,7 +554,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md16@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270731T130000
 DTEND;TZID=Europe/London:20270731T190000
 SUMMARY:Senior : 2XI v De La Salle (H)
@@ -572,13 +572,13 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md17-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270807T120000
 DTEND;TZID=Europe/London:20270807T130000
-SUMMARY:Senior : 2XI meet v Hallam 4th XI (A)
+SUMMARY:Senior : 2XI Meet v Hallam 4th XI (A)
 LOCATION:Hallam CC Sandygate\, Carsick Hill Road\, Sheffield\, S10 3LU
 GEO:53.37665504;-1.5327599
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Hallam 4th XI (Away)\nMatch starts
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Hallam 4th XI (Away)\nMatch starts
   13:00\n\n📍 Hallam CC Sandygate\, Carsick Hill Road\, Sheffield\, S10 3
  LU\n\nGOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.3766
  5504\,-1.5327599\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.37665504\,-1
@@ -589,7 +589,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md17@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270807T130000
 DTEND;TZID=Europe/London:20270807T190000
 SUMMARY:Senior : 2XI v Hallam 4th XI (A)
@@ -606,14 +606,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md18-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270814T114500
 DTEND;TZID=Europe/London:20270814T130000
-SUMMARY:Senior : 2XI meet v Sheffield Centralians 2nd XI (H)
+SUMMARY:Senior : 2XI Meet v Sheffield Centralians 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Sheffield Centralians 2nd XI (Home
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Sheffield Centralians 2nd XI (Home
  )\nMatch starts 13:00\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hem
  sworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/ma
  ps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.ap
@@ -624,7 +624,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md18@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270814T130000
 DTEND;TZID=Europe/London:20270814T190000
 SUMMARY:Senior : 2XI v Sheffield Centralians 2nd XI (H)
@@ -643,14 +643,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md19-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270821T120000
 DTEND;TZID=Europe/London:20270821T130000
-SUMMARY:Senior : 2XI meet v Frecheville Community 2nd XI (A)
+SUMMARY:Senior : 2XI Meet v Frecheville Community 2nd XI (A)
 LOCATION:The Hobson Bowl\, Silkstone Road\, Frecheville\, Sheffield\, S12 4
  RL
 GEO:53.350225;-1.400119
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Frecheville Community 2nd XI (Away
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Frecheville Community 2nd XI (Away
  )\nMatch starts 13:00\n\n📍 The Hobson Bowl\, Silkstone Road\, Frechevil
  le\, Sheffield\, S12 4RL\n\nGOOGLE MAPS\nhttps://www.google.com/maps/searc
  h/?api=1&query=53.350225\,-1.400119\n\nAPPLE MAPS\nhttps://maps.apple.com/
@@ -661,7 +661,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md19@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270821T130000
 DTEND;TZID=Europe/London:20270821T190000
 SUMMARY:Senior : 2XI v Frecheville Community 2nd XI (A)
@@ -680,14 +680,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md21-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270904T114500
 DTEND;TZID=Europe/London:20270904T130000
-SUMMARY:Senior : 2XI meet v Sheffield University Staff 2nd XI (H)
+SUMMARY:Senior : 2XI Meet v Sheffield University Staff 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Sheffield University Staff 2nd XI 
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Sheffield University Staff 2nd XI 
  (Home)\nMatch starts 13:00\n\n📍 Norton Oakes Cricket Club\, Oakes Park\
  , Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.c
  om/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://ma
@@ -698,7 +698,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md21@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270904T130000
 DTEND;TZID=Europe/London:20270904T190000
 SUMMARY:Senior : 2XI v Sheffield University Staff 2nd XI (H)
@@ -717,14 +717,14 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md22-meet@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270911T120000
 DTEND;TZID=Europe/London:20270911T130000
-SUMMARY:Senior : 2XI meet v Wickersley Old Village 3rd XI (A)
+SUMMARY:Senior : 2XI Meet v Wickersley Old Village 3rd XI (A)
 LOCATION:Brookhouse Cricket Ground\, Morrell Farm Road\, Brookhouse\, Sheff
  ield\, S25 1XZ
 GEO:53.39522089;-1.23195821
-DESCRIPTION:2XI meet: Norton Oakes 2XI v Wickersley Old Village 3rd XI (Awa
+DESCRIPTION:2XI Meet: Norton Oakes 2XI v Wickersley Old Village 3rd XI (Awa
  y)\nMatch starts 13:00\n\n📍 Brookhouse Cricket Ground\, Morrell Farm Ro
  ad\, Brookhouse\, Sheffield\, S25 1XZ\n\nGOOGLE MAPS\nhttps://www.google.c
  om/maps/search/?api=1&query=53.39522089\,-1.23195821\n\nAPPLE MAPS\nhttps:
@@ -736,7 +736,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md22@nortonoakescc
-DTSTAMP:20261217T203133Z
+DTSTAMP:20261217T203209Z
 DTSTART;TZID=Europe/London:20270911T130000
 DTEND;TZID=Europe/London:20270911T190000
 SUMMARY:Senior : 2XI v Wickersley Old Village 3rd XI (A)
