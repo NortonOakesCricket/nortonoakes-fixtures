@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Norton Oakes CC 2027 fixtures calendars</title>
+<title>Norton Oakes CC calendars</title>
 <style>
   :root { --navy:#1b2a4a; --lav:#b9aee0; --bg:#f6f5fb; }
   * { box-sizing:border-box; }
@@ -12,6 +12,11 @@
   header h1 { margin:0 0 4px; font-size:1.5rem; }
   header p { margin:0; color:var(--lav); }
   main { max-width:620px; margin:0 auto; padding:20px; }
+  .tabs { display:flex; gap:8px; margin:0 0 18px; }
+  .tabs button { flex:1; font:inherit; font-weight:700; font-size:.95rem; padding:12px 6px; border-radius:10px; border:2px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer; }
+  .tabs button[aria-selected="true"] { background:var(--navy); color:#fff; }
+  .panel { display:none; }
+  .panel.active { display:block; }
   details.sec { background:#fff; border-radius:14px; margin:0 0 14px; box-shadow:0 1px 4px rgba(27,42,74,.12); overflow:hidden; }
   details.sec > summary { list-style:none; cursor:pointer; padding:18px 20px; font-size:1.2rem; font-weight:700; color:var(--navy); display:flex; justify-content:space-between; align-items:center; }
   details.sec > summary::-webkit-details-marker { display:none; }
@@ -37,65 +42,138 @@
 <body>
 <header>
   <h1>Norton Oakes CC</h1>
-  <p>2027 fixtures calendars</p>
+  <p>Fixtures and training calendars</p>
 </header>
 <main>
-  <details class="sec">
-    <summary>Club</summary>
-    <div class="body">
-      <p class="blurb">Calendars covering the whole club.</p>
-      <div class="team">
-        <h3>Whole club</h3>
-        <p>Every team in one calendar, games only. Each game is titled Section : Team.</p>
-        <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/club-2027.ics">Add to iPhone, iPad or Mac calendar</a>
-        <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2Fclub-2027.ics">Add to Google Calendar (Android or computer)</a>
-        <details class="addr"><summary>Other calendar apps</summary>Copy this address and use "subscribe to calendar" or "add from URL":<code>https://nortonoakescricket.github.io/nortonoakes-fixtures/club-2027.ics</code></details>
-      </div>
-      <div class="team">
-        <h3>Home games only</h3>
-        <p>Every home game across the club, games only.</p>
-        <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/home-2027.ics">Add to iPhone, iPad or Mac calendar</a>
-        <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2Fhome-2027.ics">Add to Google Calendar (Android or computer)</a>
-        <details class="addr"><summary>Other calendar apps</summary>Copy this address and use "subscribe to calendar" or "add from URL":<code>https://nortonoakescricket.github.io/nortonoakes-fixtures/home-2027.ics</code></details>
-      </div>
-    </div>
-  </details>
-  <details class="sec">
-    <summary>Senior</summary>
-    <div class="body">
-      <p class="blurb">Senior sides. Sunday 1st XI to follow.</p>
-      <div class="team">
-        <h3>1st XI</h3>
-        <p>Premier Section Division 1. Games and Meet events, with ground addresses and map links.</p>
-        <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/1xi-2027.ics">Add to iPhone, iPad or Mac calendar</a>
-        <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2F1xi-2027.ics">Add to Google Calendar (Android or computer)</a>
-        <details class="addr"><summary>Other calendar apps</summary>Copy this address and use "subscribe to calendar" or "add from URL":<code>https://nortonoakescricket.github.io/nortonoakes-fixtures/1xi-2027.ics</code></details>
-      </div>
-      <div class="team">
-        <h3>2nd XI</h3>
-        <p>Senior Section Division 8 South. Games and Meet events, with ground addresses and map links.</p>
-        <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/2xi-2027.ics">Add to iPhone, iPad or Mac calendar</a>
-        <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2F2xi-2027.ics">Add to Google Calendar (Android or computer)</a>
-        <details class="addr"><summary>Other calendar apps</summary>Copy this address and use "subscribe to calendar" or "add from URL":<code>https://nortonoakescricket.github.io/nortonoakes-fixtures/2xi-2027.ics</code></details>
-      </div>
-    </div>
-  </details>
-  <details class="sec">
-    <summary>W&amp;G</summary>
-    <div class="body">
-      <p class="blurb">Women and Girls sides.</p>
-      <div class="team soon"><p>Calendars for these teams will be added once their 2027 fixtures and grounds are confirmed.</p></div>
-    </div>
-  </details>
-  <details class="sec">
-    <summary>Junior</summary>
-    <div class="body">
-      <p class="blurb">Junior sides.</p>
-      <div class="team soon"><p>Calendars for these teams will be added once their 2027 fixtures and grounds are confirmed.</p></div>
-    </div>
-  </details>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-indoor" data-p="indoor" aria-selected="false">2026/7 Indoor Season</button>
+    <button role="tab" id="t-outdoor" data-p="outdoor" aria-selected="true">2027 Outdoor Season</button>
+    <button role="tab" id="t-training" data-p="training" aria-selected="false">Training</button>
+  </div>
+
+  <div class="panel" id="p-indoor">
+      <details class="sec">
+        <summary>Whole Club</summary>
+        <div class="body">
+          <p class="blurb">Every indoor team in one calendar.</p>
+        <div class="team soon"><p>To be added once the indoor fixtures are confirmed.</p></div>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>W&amp;G</summary>
+        <div class="body">
+          <p class="blurb">Women and Girls indoor sides.</p>
+        <div class="team soon"><p>To be added once the indoor fixtures are confirmed.</p></div>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>Junior</summary>
+        <div class="body">
+          <p class="blurb">Junior indoor sides.</p>
+        <div class="team soon"><p>To be added once the indoor fixtures are confirmed.</p></div>
+        </div>
+      </details>
+  </div>
+
+  <div class="panel active" id="p-outdoor">
+      <details class="sec">
+        <summary>Club</summary>
+        <div class="body">
+          <p class="blurb">Calendars covering the whole club.</p>
+        <div class="team">
+          <h3>Whole club</h3>
+          <p>Every team in one calendar, games only. Each game is titled Section : Team.</p>
+          <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/club-2027.ics">Add to iPhone, iPad or Mac calendar</a>
+          <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2Fclub-2027.ics">Add to Google Calendar (Android or computer)</a>
+          <details class="addr"><summary>Other calendar apps</summary>Copy this address and use "subscribe to calendar" or "add from URL":<code>https://nortonoakescricket.github.io/nortonoakes-fixtures/club-2027.ics</code></details>
+        </div>
+        <div class="team">
+          <h3>Home games only</h3>
+          <p>Every home game across the club, games only.</p>
+          <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/home-2027.ics">Add to iPhone, iPad or Mac calendar</a>
+          <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2Fhome-2027.ics">Add to Google Calendar (Android or computer)</a>
+          <details class="addr"><summary>Other calendar apps</summary>Copy this address and use "subscribe to calendar" or "add from URL":<code>https://nortonoakescricket.github.io/nortonoakes-fixtures/home-2027.ics</code></details>
+        </div>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>Senior</summary>
+        <div class="body">
+          <p class="blurb">Senior sides. Sunday 1st XI to follow.</p>
+        <div class="team">
+          <h3>1st XI</h3>
+          <p>Premier Section Division 1. Games and Meet events, with ground addresses and map links.</p>
+          <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/1xi-2027.ics">Add to iPhone, iPad or Mac calendar</a>
+          <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2F1xi-2027.ics">Add to Google Calendar (Android or computer)</a>
+          <details class="addr"><summary>Other calendar apps</summary>Copy this address and use "subscribe to calendar" or "add from URL":<code>https://nortonoakescricket.github.io/nortonoakes-fixtures/1xi-2027.ics</code></details>
+        </div>
+        <div class="team">
+          <h3>2nd XI</h3>
+          <p>Senior Section Division 8 South. Games and Meet events, with ground addresses and map links.</p>
+          <a class="btn apple" href="webcal://nortonoakescricket.github.io/nortonoakes-fixtures/2xi-2027.ics">Add to iPhone, iPad or Mac calendar</a>
+          <a class="btn google" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnortonoakescricket.github.io%2Fnortonoakes-fixtures%2F2xi-2027.ics">Add to Google Calendar (Android or computer)</a>
+          <details class="addr"><summary>Other calendar apps</summary>Copy this address and use "subscribe to calendar" or "add from URL":<code>https://nortonoakescricket.github.io/nortonoakes-fixtures/2xi-2027.ics</code></details>
+        </div>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>W&amp;G</summary>
+        <div class="body">
+          <p class="blurb">Women and Girls sides.</p>
+        <div class="team soon"><p>Calendars for these teams will be added once their fixtures and grounds are confirmed.</p></div>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>Junior</summary>
+        <div class="body">
+          <p class="blurb">Junior sides.</p>
+        <div class="team soon"><p>Calendars for these teams will be added once their fixtures and grounds are confirmed.</p></div>
+        </div>
+      </details>
+  </div>
+
+  <div class="panel" id="p-training">
+      <details class="sec">
+        <summary>Senior</summary>
+        <div class="body">
+          <p class="blurb">Senior training sessions.</p>
+        <div class="team soon"><p>To be added once training times are confirmed.</p></div>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>W&amp;G</summary>
+        <div class="body">
+          <p class="blurb">Women and Girls training sessions.</p>
+        <div class="team soon"><p>To be added once training times are confirmed.</p></div>
+        </div>
+      </details>
+      <details class="sec sub">
+        <summary>Junior</summary>
+        <div class="body">
+          <p class="blurb">Junior training sessions, by age group.</p>
+        <div class="team soon"><p>Age groups to be added.</p></div>
+        </div>
+      </details>
+  </div>
 
   <p class="note">If fixtures change, your calendar updates by itself. Apple calendars usually refresh within a few hours. Google Calendar can take up to a day. Provisional games are marked TBC until confirmed.</p>
 </main>
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.tabs button');
+  function show(name) {
+    if (!document.getElementById('p-' + name)) name = 'outdoor';
+    tabs.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.p === name ? 'true' : 'false'); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'p-' + name); });
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      show(b.dataset.p);
+      try { history.replaceState(null, '', '#' + b.dataset.p); } catch (e) {}
+    });
+  });
+  show((location.hash || '').replace('#', '') || 'outdoor');
+})();
+</script>
 </body>
 </html>
