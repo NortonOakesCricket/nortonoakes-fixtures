@@ -24,10 +24,10 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2xi-2027-md01@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270417T130000
 DTEND;TZID=Europe/London:20270417T190000
-SUMMARY:Senior : 2XI v Norton Woodseats 2nd XI (H)
+SUMMARY:League: 2XI v Norton Woodseats 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -43,10 +43,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-md02@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270424T120000
 DTEND;TZID=Europe/London:20270424T190000
-SUMMARY:Senior : 1XI v Monk Bretton (H)
+SUMMARY:League: 1XI v Monk Bretton (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -61,11 +61,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-mst-r1@nortonoakescc
-DTSTAMP:20261222T104253Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270425T123000
 DTEND;TZID=Europe/London:20270425T183000
-SUMMARY:Senior : 1XI v Frecheville Community (H) TBC\, Mick Savage Trophy
-  Round 1
+SUMMARY:Cup R1: 1XI v Frecheville Community (H) TBC
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
  eld\, S8 8BA
 GEO:53.337225;-1.448895
@@ -82,10 +81,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md03@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270501T130000
 DTEND;TZID=Europe/London:20270501T190000
-SUMMARY:Senior : 2XI v Whiston Forge 2nd XI (H)
+SUMMARY:League: 2XI v Whiston Forge 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -101,11 +100,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-mst-r1b@nortonoakescc
-DTSTAMP:20261222T104253Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270502T123000
 DTEND;TZID=Europe/London:20270502T183000
-SUMMARY:Senior : 1XI v Frecheville Community (H) TBC\, Mick Savage Trophy
-  Round 1
+SUMMARY:Cup R1: 1XI v Frecheville Community (H) TBC
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
  eld\, S8 8BA
 GEO:53.337225;-1.448895
@@ -122,10 +120,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-md04@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270508T120000
 DTEND;TZID=Europe/London:20270508T190000
-SUMMARY:Senior : 1XI v Whitley Hall 2nd XI (H)
+SUMMARY:League: 1XI v Whitley Hall 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -140,10 +138,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-md05@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270515T120000
 DTEND;TZID=Europe/London:20270515T190000
-SUMMARY:Senior : 1XI v Oughtibridge War Memorial (H)
+SUMMARY:League: 1XI v Oughtibridge War Memorial (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -159,10 +157,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md06@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270522T130000
 DTEND;TZID=Europe/London:20270522T190000
-SUMMARY:Senior : 2XI v Hallam 4th XI (H)
+SUMMARY:League: 2XI v Hallam 4th XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -177,10 +175,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-md07@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270529T120000
 DTEND;TZID=Europe/London:20270529T190000
-SUMMARY:Senior : 1XI v Sheffield Collegiate 3rd XI (H)
+SUMMARY:League: 1XI v Sheffield Collegiate 3rd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -196,11 +194,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-mst-r2@nortonoakescc
-DTSTAMP:20261222T104253Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270530T123000
 DTEND;TZID=Europe/London:20270530T183000
-SUMMARY:Senior : 1XI v Millhouses Works or Aston Hall 2nds (H) TBC\, Mick
-  Savage Trophy Round 2
+SUMMARY:Cup R2: 1XI v Millhouses Works or Aston Hall 2nds (H) TBC
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
  eld\, S8 8BA
 GEO:53.337225;-1.448895
@@ -217,10 +214,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:o60s-2027-0601@nortonoakescc
-DTSTAMP:20261222T092648Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270601T130000
 DTEND;TZID=Europe/London:20270601T190000
-SUMMARY:Club hosted : Yorks O60s v Ridings (H)
+SUMMARY:Hosted: Yorks O60s v Ridings (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
  eld\, S8 8BA
 GEO:53.337225;-1.448895
@@ -236,10 +233,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md08@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270605T130000
 DTEND;TZID=Europe/London:20270605T190000
-SUMMARY:Senior : 2XI v Frecheville Community 2nd XI (H)
+SUMMARY:League: 2XI v Frecheville Community 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -255,10 +252,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-md10@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270619T120000
 DTEND;TZID=Europe/London:20270619T190000
-SUMMARY:Senior : 1XI v Treeton (H)
+SUMMARY:League: 1XI v Treeton (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -273,10 +270,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md11@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270626T130000
 DTEND;TZID=Europe/London:20270626T190000
-SUMMARY:Senior : 2XI v Wickersley Old Village 3rd XI (H)
+SUMMARY:League: 2XI v Wickersley Old Village 3rd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -292,10 +289,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-md12@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270703T120000
 DTEND;TZID=Europe/London:20270703T190000
-SUMMARY:Senior : 1XI v Parkhead (H)
+SUMMARY:League: 1XI v Parkhead (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -310,10 +307,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md13@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270710T130000
 DTEND;TZID=Europe/London:20270710T190000
-SUMMARY:Senior : 2XI v Tickhill 3rd XI (H)
+SUMMARY:League: 2XI v Tickhill 3rd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -328,10 +325,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-md14@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270717T120000
 DTEND;TZID=Europe/London:20270717T190000
-SUMMARY:Senior : 1XI v Cawthorne 2nd XI (H)
+SUMMARY:League: 1XI v Cawthorne 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -346,10 +343,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md15@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270724T130000
 DTEND;TZID=Europe/London:20270724T190000
-SUMMARY:Senior : 2XI v Sheffield Transport 2nd XI (H)
+SUMMARY:League: 2XI v Sheffield Transport 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -365,11 +362,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-mst-sf@nortonoakescc
-DTSTAMP:20261222T104253Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270725T123000
 DTEND;TZID=Europe/London:20270725T183000
-SUMMARY:Senior : 1XI v Cup opponent TBC (H) TBC\, Mick Savage Trophy Semi
- -final
+SUMMARY:Cup SF: 1XI v Cup opponent TBC (H) TBC
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
  eld\, S8 8BA
 GEO:53.337225;-1.448895
@@ -386,10 +382,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md16@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270731T130000
 DTEND;TZID=Europe/London:20270731T190000
-SUMMARY:Senior : 2XI v De La Salle (H)
+SUMMARY:League: 2XI v De La Salle (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -404,10 +400,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-md17@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270807T120000
 DTEND;TZID=Europe/London:20270807T190000
-SUMMARY:Senior : 1XI v Houghton Main (H)
+SUMMARY:League: 1XI v Houghton Main (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -422,10 +418,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md18@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270814T130000
 DTEND;TZID=Europe/London:20270814T190000
-SUMMARY:Senior : 2XI v Sheffield Centralians 2nd XI (H)
+SUMMARY:League: 2XI v Sheffield Centralians 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -441,10 +437,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-md19@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270821T120000
 DTEND;TZID=Europe/London:20270821T190000
-SUMMARY:Senior : 1XI v Thorpe Hesley & High Green (H)
+SUMMARY:League: 1XI v Thorpe Hesley & High Green (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -460,10 +456,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-md20@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270828T120000
 DTEND;TZID=Europe/London:20270828T190000
-SUMMARY:Senior : 1XI v Conisbrough (H)
+SUMMARY:League: 1XI v Conisbrough (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -478,10 +474,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:2xi-2027-md21@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270904T130000
 DTEND;TZID=Europe/London:20270904T190000
-SUMMARY:Senior : 2XI v Sheffield University Staff 2nd XI (H)
+SUMMARY:League: 2XI v Sheffield University Staff 2nd XI (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
@@ -497,10 +493,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-md22@nortonoakescc
-DTSTAMP:20261217T203756Z
+DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270911T120000
 DTEND;TZID=Europe/London:20270911T190000
-SUMMARY:Senior : 1XI v Frickley Colliery (H)
+SUMMARY:League: 1XI v Frickley Colliery (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffiel
  d\, S8 8BA
 GEO:53.337225;-1.448895
