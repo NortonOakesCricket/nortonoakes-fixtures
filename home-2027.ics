@@ -153,6 +153,25 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:o60s-2027-0601@nortonoakescc
+DTSTAMP:20261222T092648Z
+DTSTART;TZID=Europe/London:20270601T130000
+DTEND;TZID=Europe/London:20270601T190000
+SUMMARY:Club hosted : Yorks O60s v Ridings (H)
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
+ eld\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:Norton Oakes Yorks O60s v Ridings (Home)\nYorkshire Over 60s\
+ , hosted by Norton Oakes\n\n📍 Norton Oakes Cricket Club\, Oakes Park\
+ , Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google
+ .com/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps:
+ //maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20C
+ lub\n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com/value.add
+ ed.kept
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:2xi-2027-md08@nortonoakescc
 DTSTAMP:20261217T203756Z
 DTSTART;TZID=Europe/London:20270605T130000
