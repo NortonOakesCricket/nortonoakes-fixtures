@@ -834,6 +834,21 @@ STATUS:TENTATIVE
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:1xi-2027-mst-final-res@nortonoakescc
+DTSTAMP:20261222T183634Z
+DTSTART;TZID=Europe/London:20270829T123000
+DTEND;TZID=Europe/London:20270829T183000
+SUMMARY:Cup Final (reserve day\, if we win SF): 1XI v Cup opponent TBC (N
+ eutral)
+LOCATION:Darfield CC
+DESCRIPTION:Norton Oakes 1XI v Cup opponent TBC (Neutral ground)\nMick Sa
+ vage Trophy\, Final. PROVISIONAL.\nReserve day for the final\, only used
+  if 22 August is not played. Neutral ground at Darfield CC is assumed to
+  apply.\n40 overs\, 12:30 to 18:30.\n\n📍 Darfield CC
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:1xi-2027-md20@nortonoakescc
 DTSTAMP:20261222T113809Z
 DTSTART;TZID=Europe/London:20270828T120000
