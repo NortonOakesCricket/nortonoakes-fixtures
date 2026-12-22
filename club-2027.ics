@@ -99,10 +99,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-mst-r1@nortonoakescc
-DTSTAMP:20261222T113809Z
+DTSTAMP:20261222T181646Z
 DTSTART;TZID=Europe/London:20270425T123000
 DTEND;TZID=Europe/London:20270425T183000
-SUMMARY:Cup R1: 1XI v Frecheville Community (H) TBC
+SUMMARY:Cup R1 (25 Apr or 2 May): 1XI v Frecheville Community (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
  eld\, S8 8BA
 GEO:53.337225;-1.448895
@@ -157,10 +157,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-mst-r1b@nortonoakescc
-DTSTAMP:20261222T113809Z
+DTSTAMP:20261222T181646Z
 DTSTART;TZID=Europe/London:20270502T123000
 DTEND;TZID=Europe/London:20270502T183000
-SUMMARY:Cup R1: 1XI v Frecheville Community (H) TBC
+SUMMARY:Cup R1 (25 Apr or 2 May): 1XI v Frecheville Community (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
  eld\, S8 8BA
 GEO:53.337225;-1.448895
@@ -324,10 +324,11 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-mst-r2@nortonoakescc
-DTSTAMP:20261222T113809Z
+DTSTAMP:20261222T181646Z
 DTSTART;TZID=Europe/London:20270530T123000
 DTEND;TZID=Europe/London:20270530T183000
-SUMMARY:Cup R2: 1XI v Millhouses Works or Aston Hall 2nds (H) TBC
+SUMMARY:Cup R2 (if we win R1): 1XI v Millhouses Works or Aston Hall 2nds 
+ (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
  eld\, S8 8BA
 GEO:53.337225;-1.448895
@@ -494,10 +495,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-mst-qf@nortonoakescc
-DTSTAMP:20261222T113809Z
+DTSTAMP:20261222T181646Z
 DTSTART;TZID=Europe/London:20270627T123000
 DTEND;TZID=Europe/London:20270627T183000
-SUMMARY:Cup QF: 1XI v Cup opponent TBC (A) TBC
+SUMMARY:Cup QF (if we win R2): 1XI v Cup opponent TBC (A)
 LOCATION:Venue TBC
 DESCRIPTION:Norton Oakes 1XI v Cup opponent TBC (Away)\nMick Savage Troph
  y\, Quarter-final. PROVISIONAL.\nPlaceholder. Only if we win round two.\
@@ -651,10 +652,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-mst-sf@nortonoakescc
-DTSTAMP:20261222T113809Z
+DTSTAMP:20261222T181646Z
 DTSTART;TZID=Europe/London:20270725T123000
 DTEND;TZID=Europe/London:20270725T183000
-SUMMARY:Cup SF: 1XI v Cup opponent TBC (H) TBC
+SUMMARY:Cup SF (if we win QF): 1XI v Cup opponent TBC (H)
 LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
  eld\, S8 8BA
 GEO:53.337225;-1.448895
@@ -819,10 +820,10 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:1xi-2027-mst-final@nortonoakescc
-DTSTAMP:20261222T113809Z
+DTSTAMP:20261222T181646Z
 DTSTART;TZID=Europe/London:20270822T123000
 DTEND;TZID=Europe/London:20270822T183000
-SUMMARY:Cup Final: 1XI v Cup opponent TBC (A) TBC
+SUMMARY:Cup Final (if we win SF): 1XI v Cup opponent TBC (A)
 LOCATION:Darfield CC
 DESCRIPTION:Norton Oakes 1XI v Cup opponent TBC (Away)\nMick Savage Troph
  y\, Final. PROVISIONAL.\nPlaceholder. Only if we reach the final. Neutra
