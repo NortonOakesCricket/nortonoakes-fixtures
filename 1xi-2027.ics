@@ -95,6 +95,27 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:1xi-2027-mst-r1-meet@nortonoakescc
+DTSTAMP:20261222T112955Z
+DTSTART;TZID=Europe/London:20270425T110000
+DTEND;TZID=Europe/London:20270425T123000
+SUMMARY:Senior : 1XI Meet v Frecheville Community (H) TBC\, Mick Savage T
+ rophy Round 1
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
+ eld\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:1XI Meet: Norton Oakes 1XI v Frecheville Community (Home)\nMa
+ tch starts 12:30\nMick Savage Trophy\, Round 1. PROVISIONAL.\nProvisiona
+ l. Round one is listed for 25 April and 2 May\; this is the first of the
+  two dates.\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemsworth R
+ oad\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps/sea
+ rch/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.apple.
+ com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\nWHAT3W
+ ORDS  ///value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:1xi-2027-mst-r1@nortonoakescc
 DTSTAMP:20261222T104253Z
 DTSTART;TZID=Europe/London:20270425T123000
@@ -150,6 +171,27 @@ DESCRIPTION:Norton Oakes 1XI v Cawthorne 2nd XI (Away)\nPremier Section Div
  vitamins.trouble.alienated\nhttps://what3words.com/vitamins.trouble.aliena
  ted
 STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-mst-r1b-meet@nortonoakescc
+DTSTAMP:20261222T112955Z
+DTSTART;TZID=Europe/London:20270502T110000
+DTEND;TZID=Europe/London:20270502T123000
+SUMMARY:Senior : 1XI Meet v Frecheville Community (H) TBC\, Mick Savage T
+ rophy Round 1
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
+ eld\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:1XI Meet: Norton Oakes 1XI v Frecheville Community (Home)\nMa
+ tch starts 12:30\nMick Savage Trophy\, Round 1. PROVISIONAL.\nProvisiona
+ l. Round one is listed for 25 April and 2 May\; this is the second of th
+ e two dates.\n\n📍 Norton Oakes Cricket Club\, Oakes Park\, Hemsworth 
+ Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://www.google.com/maps/se
+ arch/?api=1&query=53.337225\,-1.448895\n\nAPPLE MAPS\nhttps://maps.apple
+ .com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20Cricket%20Club\n\nWHAT3
+ WORDS  ///value.added.kept\nhttps://what3words.com/value.added.kept
+STATUS:TENTATIVE
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
@@ -322,6 +364,27 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:1xi-2027-mst-r2-meet@nortonoakescc
+DTSTAMP:20261222T112955Z
+DTSTART;TZID=Europe/London:20270530T110000
+DTEND;TZID=Europe/London:20270530T123000
+SUMMARY:Senior : 1XI Meet v Millhouses Works or Aston Hall 2nds (H) TBC\,
+  Mick Savage Trophy Round 2
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
+ eld\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:1XI Meet: Norton Oakes 1XI v Millhouses Works or Aston Hall 2
+ nds (Home)\nMatch starts 12:30\nMick Savage Trophy\, Round 2. PROVISIONA
+ L.\nPlaceholder. Only if we win round one.\n\n📍 Norton Oakes Cricket 
+ Club\, Oakes Park\, Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\n
+ https://www.google.com/maps/search/?api=1&query=53.337225\,-1.448895\n\n
+ APPLE MAPS\nhttps://maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20O
+ akes%20Cricket%20Club\n\nWHAT3WORDS  ///value.added.kept\nhttps://what3w
+ ords.com/value.added.kept
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:1xi-2027-mst-r2@nortonoakescc
 DTSTAMP:20261222T104253Z
 DTSTART;TZID=Europe/London:20270530T123000
@@ -491,6 +554,20 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:1xi-2027-mst-qf-meet@nortonoakescc
+DTSTAMP:20261222T112955Z
+DTSTART;TZID=Europe/London:20270627T110000
+DTEND;TZID=Europe/London:20270627T123000
+SUMMARY:Senior : 1XI Meet v Cup opponent TBC (A) TBC\, Mick Savage Trophy
+  Quarter-final
+LOCATION:Venue TBC
+DESCRIPTION:1XI Meet: Norton Oakes 1XI v Cup opponent TBC (Away)\nMatch s
+ tarts 12:30\nMick Savage Trophy\, Quarter-final. PROVISIONAL.\nPlacehold
+ er. Only if we win round two.\n\n📍 Venue TBC
+STATUS:TENTATIVE
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:1xi-2027-mst-qf@nortonoakescc
 DTSTAMP:20261222T104253Z
 DTSTART;TZID=Europe/London:20270627T123000
@@ -644,6 +721,27 @@ DESCRIPTION:Norton Oakes 1XI v Whitley Hall 2nd XI (Away)\nPremier Section
  ://maps.apple.com/?ll=53.441669\,-1.48172&q=Whitley%20Hall%20CC\n\nWHAT3WO
  RDS  ///varieties.worm.major\nhttps://what3words.com/varieties.worm.major
 STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-mst-sf-meet@nortonoakescc
+DTSTAMP:20261222T112955Z
+DTSTART;TZID=Europe/London:20270725T110000
+DTEND;TZID=Europe/London:20270725T123000
+SUMMARY:Senior : 1XI Meet v Cup opponent TBC (H) TBC\, Mick Savage Trophy
+  Semi-final
+LOCATION:Norton Oakes Cricket Club\, Oakes Park\, Hemsworth Road\, Sheffi
+ eld\, S8 8BA
+GEO:53.337225;-1.448895
+DESCRIPTION:1XI Meet: Norton Oakes 1XI v Cup opponent TBC (Home)\nMatch s
+ tarts 12:30\nMick Savage Trophy\, Semi-final. PROVISIONAL.\nPlaceholder.
+  Only if we win the quarter-final.\n\n📍 Norton Oakes Cricket Club\, O
+ akes Park\, Hemsworth Road\, Sheffield\, S8 8BA\n\nGOOGLE MAPS\nhttps://
+ www.google.com/maps/search/?api=1&query=53.337225\,-1.448895\n\nAPPLE MA
+ PS\nhttps://maps.apple.com/?ll=53.337225\,-1.448895&q=Norton%20Oakes%20C
+ ricket%20Club\n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com
+ /value.added.kept
+STATUS:TENTATIVE
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
@@ -813,6 +911,21 @@ DESCRIPTION:Norton Oakes 1XI v Thorpe Hesley & High Green (Home)\nPremier S
  ub\n\nWHAT3WORDS  ///value.added.kept\nhttps://what3words.com/value.added.
  kept
 STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi-2027-mst-final-meet@nortonoakescc
+DTSTAMP:20261222T112955Z
+DTSTART;TZID=Europe/London:20270822T110000
+DTEND;TZID=Europe/London:20270822T123000
+SUMMARY:Senior : 1XI Meet v Cup opponent TBC (A) TBC\, Mick Savage Trophy
+  Final
+LOCATION:Darfield CC
+DESCRIPTION:1XI Meet: Norton Oakes 1XI v Cup opponent TBC (Away)\nMatch s
+ tarts 12:30\nMick Savage Trophy\, Final. PROVISIONAL.\nPlaceholder. Only
+  if we reach the final. Neutral ground at Darfield CC.\n\n📍 Darfield 
+ CC
+STATUS:TENTATIVE
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
