@@ -1,0 +1,241 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Norton Oakes CC//Training//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Norton Oakes Training: Senior
+X-WR-TIMEZONE:Europe/London
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:training-20270115-s2@nortonoakescc
+DTSTAMP:20261224T211500Z
+DTSTART;TZID=Europe/London:20270115T193000
+DTEND;TZID=Europe/London:20270115T203000
+SUMMARY:Nets: U15 + U18 + Senior + W&G
+LOCATION:The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR
+GEO:53.333717;-1.333944
+DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\, 
+ U18\, Seniors\, and W&G players who wish to play senior cricket.\n19:30 t
+ o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
+ GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
+ 1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
+ =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
+ .sting.truck
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:training-20270122-s2@nortonoakescc
+DTSTAMP:20261224T211500Z
+DTSTART;TZID=Europe/London:20270122T193000
+DTEND;TZID=Europe/London:20270122T203000
+SUMMARY:Nets: U15 + U18 + Senior + W&G
+LOCATION:The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR
+GEO:53.333717;-1.333944
+DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\, 
+ U18\, Seniors\, and W&G players who wish to play senior cricket.\n19:30 t
+ o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
+ GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
+ 1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
+ =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
+ .sting.truck
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:training-20270129-s2@nortonoakescc
+DTSTAMP:20261224T211500Z
+DTSTART;TZID=Europe/London:20270129T193000
+DTEND;TZID=Europe/London:20270129T203000
+SUMMARY:Nets: U15 + U18 + Senior + W&G
+LOCATION:The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR
+GEO:53.333717;-1.333944
+DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\, 
+ U18\, Seniors\, and W&G players who wish to play senior cricket.\n19:30 t
+ o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
+ GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
+ 1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
+ =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
+ .sting.truck
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:training-20270205-s2@nortonoakescc
+DTSTAMP:20261224T211500Z
+DTSTART;TZID=Europe/London:20270205T193000
+DTEND;TZID=Europe/London:20270205T203000
+SUMMARY:Nets: U15 + U18 + Senior + W&G
+LOCATION:The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR
+GEO:53.333717;-1.333944
+DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\, 
+ U18\, Seniors\, and W&G players who wish to play senior cricket.\n19:30 t
+ o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
+ GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
+ 1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
+ =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
+ .sting.truck
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:training-20270212-s2@nortonoakescc
+DTSTAMP:20261224T211500Z
+DTSTART;TZID=Europe/London:20270212T193000
+DTEND;TZID=Europe/London:20270212T203000
+SUMMARY:Nets: U15 + U18 + Senior + W&G
+LOCATION:The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR
+GEO:53.333717;-1.333944
+DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\, 
+ U18\, Seniors\, and W&G players who wish to play senior cricket.\n19:30 t
+ o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
+ GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
+ 1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
+ =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
+ .sting.truck
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:training-20270219-s2@nortonoakescc
+DTSTAMP:20261224T211500Z
+DTSTART;TZID=Europe/London:20270219T193000
+DTEND;TZID=Europe/London:20270219T203000
+SUMMARY:Nets: U15 + U18 + Senior + W&G
+LOCATION:The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR
+GEO:53.333717;-1.333944
+DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\, 
+ U18\, Seniors\, and W&G players who wish to play senior cricket.\n19:30 t
+ o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
+ GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
+ 1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
+ =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
+ .sting.truck
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:training-20270226-s2@nortonoakescc
+DTSTAMP:20261224T211500Z
+DTSTART;TZID=Europe/London:20270226T193000
+DTEND;TZID=Europe/London:20270226T203000
+SUMMARY:Nets: U15 + U18 + Senior + W&G
+LOCATION:The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR
+GEO:53.333717;-1.333944
+DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\, 
+ U18\, Seniors\, and W&G players who wish to play senior cricket.\n19:30 t
+ o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
+ GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
+ 1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
+ =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
+ .sting.truck
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:training-20270305-s2@nortonoakescc
+DTSTAMP:20261224T211500Z
+DTSTART;TZID=Europe/London:20270305T193000
+DTEND;TZID=Europe/London:20270305T203000
+SUMMARY:Nets: U15 + U18 + Senior + W&G
+LOCATION:The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR
+GEO:53.333717;-1.333944
+DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\, 
+ U18\, Seniors\, and W&G players who wish to play senior cricket.\n19:30 t
+ o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
+ GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
+ 1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
+ =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
+ .sting.truck
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:training-20270312-s2@nortonoakescc
+DTSTAMP:20261224T211500Z
+DTSTART;TZID=Europe/London:20270312T193000
+DTEND;TZID=Europe/London:20270312T203000
+SUMMARY:Nets: U15 + U18 + Senior + W&G
+LOCATION:The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR
+GEO:53.333717;-1.333944
+DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\, 
+ U18\, Seniors\, and W&G players who wish to play senior cricket.\n19:30 t
+ o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
+ GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
+ 1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
+ =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
+ .sting.truck
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:training-20270319-s2@nortonoakescc
+DTSTAMP:20261224T211500Z
+DTSTART;TZID=Europe/London:20270319T193000
+DTEND;TZID=Europe/London:20270319T203000
+SUMMARY:Nets: U15 + U18 + Senior + W&G
+LOCATION:The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR
+GEO:53.333717;-1.333944
+DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\, 
+ U18\, Seniors\, and W&G players who wish to play senior cricket.\n19:30 t
+ o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
+ GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
+ 1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
+ =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
+ .sting.truck
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:training-20270402-s2@nortonoakescc
+DTSTAMP:20261224T211500Z
+DTSTART;TZID=Europe/London:20270402T193000
+DTEND;TZID=Europe/London:20270402T203000
+SUMMARY:Nets: U15 + U18 + Senior + W&G
+LOCATION:The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR
+GEO:53.333717;-1.333944
+DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\, 
+ U18\, Seniors\, and W&G players who wish to play senior cricket.\n19:30 t
+ o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
+ GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
+ 1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
+ =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
+ .sting.truck
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:training-20270409-s2@nortonoakescc
+DTSTAMP:20261224T211500Z
+DTSTART;TZID=Europe/London:20270409T193000
+DTEND;TZID=Europe/London:20270409T203000
+SUMMARY:Nets: U15 + U18 + Senior + W&G
+LOCATION:The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR
+GEO:53.333717;-1.333944
+DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\, 
+ U18\, Seniors\, and W&G players who wish to play senior cricket.\n19:30 t
+ o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
+ GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
+ 1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
+ =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
+ .sting.truck
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
