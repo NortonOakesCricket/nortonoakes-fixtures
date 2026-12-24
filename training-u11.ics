@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:training-20270115-s1@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270115T183000
 DTEND;TZID=Europe/London:20270115T193000
 SUMMARY:Nets: U9 + U11 + U13
@@ -34,14 +34,15 @@ DESCRIPTION:Norton Oakes winter nets: U9 + U11 + U13\n18:30 to 19:30\n\n
  📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\nGOOGLE MAPS
  \nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-1.333944\n\
  nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q=The%20Boun
- dary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes.sting.truc
- k
+ dary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words.com/nation
+ .daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270122-s1@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270122T183000
 DTEND;TZID=Europe/London:20270122T193000
 SUMMARY:Nets: U9 + U11 + U13
@@ -51,14 +52,15 @@ DESCRIPTION:Norton Oakes winter nets: U9 + U11 + U13\n18:30 to 19:30\n\n
  📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\nGOOGLE MAPS
  \nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-1.333944\n\
  nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q=The%20Boun
- dary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes.sting.truc
- k
+ dary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words.com/nation
+ .daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270129-s1@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270129T183000
 DTEND;TZID=Europe/London:20270129T193000
 SUMMARY:Nets: U9 + U11 + U13
@@ -68,14 +70,15 @@ DESCRIPTION:Norton Oakes winter nets: U9 + U11 + U13\n18:30 to 19:30\n\n
  📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\nGOOGLE MAPS
  \nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-1.333944\n\
  nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q=The%20Boun
- dary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes.sting.truc
- k
+ dary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words.com/nation
+ .daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270205-s1@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270205T183000
 DTEND;TZID=Europe/London:20270205T193000
 SUMMARY:Nets: U9 + U11 + U13
@@ -85,14 +88,15 @@ DESCRIPTION:Norton Oakes winter nets: U9 + U11 + U13\n18:30 to 19:30\n\n
  📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\nGOOGLE MAPS
  \nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-1.333944\n\
  nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q=The%20Boun
- dary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes.sting.truc
- k
+ dary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words.com/nation
+ .daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270212-s1@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270212T183000
 DTEND;TZID=Europe/London:20270212T193000
 SUMMARY:Nets: U9 + U11 + U13
@@ -102,14 +106,15 @@ DESCRIPTION:Norton Oakes winter nets: U9 + U11 + U13\n18:30 to 19:30\n\n
  📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\nGOOGLE MAPS
  \nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-1.333944\n\
  nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q=The%20Boun
- dary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes.sting.truc
- k
+ dary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words.com/nation
+ .daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270219-s1@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270219T183000
 DTEND;TZID=Europe/London:20270219T193000
 SUMMARY:Nets: U9 + U11 + U13
@@ -119,14 +124,15 @@ DESCRIPTION:Norton Oakes winter nets: U9 + U11 + U13\n18:30 to 19:30\n\n
  📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\nGOOGLE MAPS
  \nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-1.333944\n\
  nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q=The%20Boun
- dary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes.sting.truc
- k
+ dary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words.com/nation
+ .daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270226-s1@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270226T183000
 DTEND;TZID=Europe/London:20270226T193000
 SUMMARY:Nets: U9 + U11 + U13
@@ -136,14 +142,15 @@ DESCRIPTION:Norton Oakes winter nets: U9 + U11 + U13\n18:30 to 19:30\n\n
  📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\nGOOGLE MAPS
  \nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-1.333944\n\
  nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q=The%20Boun
- dary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes.sting.truc
- k
+ dary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words.com/nation
+ .daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270305-s1@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270305T183000
 DTEND;TZID=Europe/London:20270305T193000
 SUMMARY:Nets: U9 + U11 + U13
@@ -153,14 +160,15 @@ DESCRIPTION:Norton Oakes winter nets: U9 + U11 + U13\n18:30 to 19:30\n\n
  📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\nGOOGLE MAPS
  \nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-1.333944\n\
  nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q=The%20Boun
- dary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes.sting.truc
- k
+ dary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words.com/nation
+ .daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270312-s1@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270312T183000
 DTEND;TZID=Europe/London:20270312T193000
 SUMMARY:Nets: U9 + U11 + U13
@@ -170,14 +178,15 @@ DESCRIPTION:Norton Oakes winter nets: U9 + U11 + U13\n18:30 to 19:30\n\n
  📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\nGOOGLE MAPS
  \nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-1.333944\n\
  nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q=The%20Boun
- dary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes.sting.truc
- k
+ dary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words.com/nation
+ .daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270319-s1@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270319T183000
 DTEND;TZID=Europe/London:20270319T193000
 SUMMARY:Nets: U9 + U11 + U13
@@ -187,14 +196,15 @@ DESCRIPTION:Norton Oakes winter nets: U9 + U11 + U13\n18:30 to 19:30\n\n
  📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\nGOOGLE MAPS
  \nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-1.333944\n\
  nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q=The%20Boun
- dary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes.sting.truc
- k
+ dary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words.com/nation
+ .daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270402-s1@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270402T183000
 DTEND;TZID=Europe/London:20270402T193000
 SUMMARY:Nets: U9 + U11 + U13
@@ -204,14 +214,15 @@ DESCRIPTION:Norton Oakes winter nets: U9 + U11 + U13\n18:30 to 19:30\n\n
  📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\nGOOGLE MAPS
  \nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-1.333944\n\
  nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q=The%20Boun
- dary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes.sting.truc
- k
+ dary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words.com/nation
+ .daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270409-s1@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270409T183000
 DTEND;TZID=Europe/London:20270409T193000
 SUMMARY:Nets: U9 + U11 + U13
@@ -221,8 +232,9 @@ DESCRIPTION:Norton Oakes winter nets: U9 + U11 + U13\n18:30 to 19:30\n\n
  📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\nGOOGLE MAPS
  \nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-1.333944\n\
  nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q=The%20Boun
- dary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes.sting.truc
- k
+ dary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words.com/nation
+ .daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT

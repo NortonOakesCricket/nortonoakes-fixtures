@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:training-20270115-s2@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270115T193000
 DTEND;TZID=Europe/London:20270115T203000
 SUMMARY:Nets: U15 + U18 + Senior + W&G
@@ -35,14 +35,15 @@ DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\,
  o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
  GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
  1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
- =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
- .sting.truck
+ =The%20Boundary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words
+ .com/nation.daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270122-s2@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270122T193000
 DTEND;TZID=Europe/London:20270122T203000
 SUMMARY:Nets: U15 + U18 + Senior + W&G
@@ -53,14 +54,15 @@ DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\,
  o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
  GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
  1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
- =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
- .sting.truck
+ =The%20Boundary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words
+ .com/nation.daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270129-s2@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270129T193000
 DTEND;TZID=Europe/London:20270129T203000
 SUMMARY:Nets: U15 + U18 + Senior + W&G
@@ -71,14 +73,15 @@ DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\,
  o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
  GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
  1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
- =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
- .sting.truck
+ =The%20Boundary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words
+ .com/nation.daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270205-s2@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270205T193000
 DTEND;TZID=Europe/London:20270205T203000
 SUMMARY:Nets: U15 + U18 + Senior + W&G
@@ -89,14 +92,15 @@ DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\,
  o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
  GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
  1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
- =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
- .sting.truck
+ =The%20Boundary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words
+ .com/nation.daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270212-s2@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270212T193000
 DTEND;TZID=Europe/London:20270212T203000
 SUMMARY:Nets: U15 + U18 + Senior + W&G
@@ -107,14 +111,15 @@ DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\,
  o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
  GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
  1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
- =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
- .sting.truck
+ =The%20Boundary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words
+ .com/nation.daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270219-s2@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270219T193000
 DTEND;TZID=Europe/London:20270219T203000
 SUMMARY:Nets: U15 + U18 + Senior + W&G
@@ -125,14 +130,15 @@ DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\,
  o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
  GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
  1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
- =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
- .sting.truck
+ =The%20Boundary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words
+ .com/nation.daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270226-s2@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270226T193000
 DTEND;TZID=Europe/London:20270226T203000
 SUMMARY:Nets: U15 + U18 + Senior + W&G
@@ -143,14 +149,15 @@ DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\,
  o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
  GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
  1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
- =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
- .sting.truck
+ =The%20Boundary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words
+ .com/nation.daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270305-s2@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270305T193000
 DTEND;TZID=Europe/London:20270305T203000
 SUMMARY:Nets: U15 + U18 + Senior + W&G
@@ -161,14 +168,15 @@ DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\,
  o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
  GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
  1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
- =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
- .sting.truck
+ =The%20Boundary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words
+ .com/nation.daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270312-s2@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270312T193000
 DTEND;TZID=Europe/London:20270312T203000
 SUMMARY:Nets: U15 + U18 + Senior + W&G
@@ -179,14 +187,15 @@ DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\,
  o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
  GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
  1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
- =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
- .sting.truck
+ =The%20Boundary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words
+ .com/nation.daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270319-s2@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270319T193000
 DTEND;TZID=Europe/London:20270319T203000
 SUMMARY:Nets: U15 + U18 + Senior + W&G
@@ -197,14 +206,15 @@ DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\,
  o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
  GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
  1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
- =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
- .sting.truck
+ =The%20Boundary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words
+ .com/nation.daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270402-s2@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270402T193000
 DTEND;TZID=Europe/London:20270402T203000
 SUMMARY:Nets: U15 + U18 + Senior + W&G
@@ -215,14 +225,15 @@ DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\,
  o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
  GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
  1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
- =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
- .sting.truck
+ =The%20Boundary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words
+ .com/nation.daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:training-20270409-s2@nortonoakescc
-DTSTAMP:20261224T211500Z
+DTSTAMP:20261224T211600Z
 DTSTART;TZID=Europe/London:20270409T193000
 DTEND;TZID=Europe/London:20270409T203000
 SUMMARY:Nets: U15 + U18 + Senior + W&G
@@ -233,8 +244,9 @@ DESCRIPTION:Norton Oakes winter nets: U15 + U18 + Senior + W&G\nFor U15\,
  o 20:30\n\n📍 The Boundary\, 1 Longacre Close\, Sheffield\, S20 3FR\n\n
  GOOGLE MAPS\nhttps://www.google.com/maps/search/?api=1&query=53.333717\,-
  1.333944\n\nAPPLE MAPS\nhttps://maps.apple.com/?ll=53.333717\,-1.333944&q
- =The%20Boundary\n\nWHAT3WORDS  ///dunes.sting.truck\nhttps://w3w.co/dunes
- .sting.truck
+ =The%20Boundary\n\nWHAT3WORDS  ///nation.daily.thinks\nhttps://what3words
+ .com/nation.daily.thinks
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
