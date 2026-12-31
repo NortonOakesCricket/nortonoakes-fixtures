@@ -172,7 +172,7 @@ function stamp(e,at){
 // every match is also kept in a list on this phone, so it can be opened again
 const SAVED='indoor-lite-saved';
 // club saving: the relay's web address (not a secret). The passcode is typed by each scorer and kept on their phone.
-const CLUB_URL='';
+const CLUB_URL='https://scorer-relay.nocc-calendar.workers.dev';
 const CODE='indoor-lite-code';
 const clubCode=()=>{try{return localStorage.getItem(CODE)||''}catch(e){return ''}};
 async function club(path,body){
