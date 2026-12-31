@@ -577,6 +577,8 @@ function extraTables(S,J){
   const groups=key=>{const g=[];for(const l of J.log){const k=key(l);if(!g.length||g[g.length-1].k!==k)g.push({k,ls:[]});g[g.length-1].ls.push(l)}return g};
   const both=ls=>[...new Set(ls.flatMap(l=>l.at))].filter(x=>x!==null).map(i=>name(i)+' '+mine(ls,i)).join(' & ');
   if(!J.log.length)return out;
+  const falls=J.log.filter(l=>l.wkt).map((l,k)=>[k+1,l.score,ballName(l),name(l.out===6?null:l.out),l.mate===null?'':name(l.mate),l.mateRuns??'']);
+  if(falls.length)out.push({title:'Fall of wickets',w:[30,50,40,160,160,83],cols:['Wkt','Score','Ball','Batter out','Not out batter','Their score'],rows:falls});
   if(S.fmt==='softball'){
     const per=S.overs/3,g=groups(l=>Math.floor((l.over-1)/per));
     const rows=g.map(q=>{const r=sum(q.ls,l=>l.total),w=q.ls.filter(l=>l.wkt).length;return[q.k+1,both(q.ls),(q.k*per+1)+'-'+(q.k+1)*per,r,w,r-5*w]});
