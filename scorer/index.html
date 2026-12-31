@@ -169,6 +169,44 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const nice=d=>d?new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'';
 const STEPS=['fmt','hn','hp','an','ap','date','toss','sum'];
 const newDraft=()=>({step:'fmt',fmt:'',overs:12,start:200,lbw:false,teams:[{name:'',players:[]},{name:'',players:[]}],date:'',won:null,chose:null,back:false,err:''});
+function demoTeams(d){
+  d.teams=[{name:'Demo Lions',players:['Ava Ash','Bea Birch','Cara Cedar','Dot Elm','Eve Fir','Fay Gorse']},
+    {name:'Demo Owls',players:['Gia Hazel','Hana Ivy','Isla Juniper','Jo Kale','Kit Larch','Lou Maple']}];
+  return d;
+}
+// a made-up match that stops with one ball left, for trying the end of a game
+function loadDemo(){
+  const d=demoTeams(newDraft());
+  const notes=[{0:'red bat',2:'short sleeves',5:'glasses'},{1:'pink headband',3:'tall, long sleeves'}];
+  M={id:Date.now(),setup:{fmt:'softball',overs:12,start:200,lbw:false,first:0,date:today(),won:0,chose:'bat',teams:d.teams.map((t,n)=>({name:t.name,players:t.players,cap:n?0:5,wk:n?4:5,notes:notes[n]}))},events:[]};
+  const add=e=>M.events.push(stamp(e,M.events.length));
+  const B=(o={})=>({t:'ball',d:'ok',off:'bat',net:'none',runs:0,ot:0,w:false,how:'Bowled',who:'s',fld:null,end:'bat',...o});
+  const usual=[B(),B({net:'side'}),B({net:'side',runs:1}),B(),B({runs:1}),B({net:'side'}),B({net:'side',runs:2}),B({net:'b4'}),B({runs:1,ot:1}),B({net:'side'})];
+  // extras and wickets, placed by innings and ball number
+  const special=[
+    {4:B({d:'wd',off:'none'}),9:B({off:'bye',net:'side'}),15:B({w:true,how:'Bowled'}),22:B({net:'b6'}),27:B({d:'nb',net:'b4'}),33:B({off:'lb',net:'side',runs:1}),41:B({w:true,how:'Caught',fld:2}),48:B({d:'wd',off:'none',net:'side'}),55:B({w:true,how:'Run out',runs:1,fld:3,end:'bat'}),63:B({off:'bye',runs:1}),69:B({d:'wd',off:'none'})},
+    {3:B({d:'nb'}),11:B({w:true,how:'Caught',fld:1}),19:B({net:'b4'}),24:B({off:'lb',net:'side'}),31:B({d:'wd',off:'none'}),38:B({w:true,how:'Stumped',fld:5}),44:B({net:'b6'}),52:B({off:'bye',net:'side',runs:1}),58:B({w:true,how:'Hit wicket'}),66:B({d:'nb',off:'bye',net:'side'})}];
+  const pairs=[[0,1],[2,3],[4,5]];
+  for(let n=0;n<2;n++){
+    let k=0,changed=false,penned=false;
+    for(;;){
+      let I=replay(M)[n];
+      if(I.done||(n===1&&I.over===11&&I.legal===5))break;
+      if(I.s===null){const q=pairs[I.over/4];add({t:'pair',s:q[0],ns:q[1]});continue}
+      if(I.bowler===null){
+        const i=I.over%6,wk=M.setup.teams[I.bowl].wk,keeper=i===wk?(wk+5)%6:wk;
+        if(I.keeper!==keeper)add({t:'keeper',i:keeper,n});
+        add({t:'bowler',i});continue}
+      if(n===0&&!changed&&I.over===5&&I.legal===3){add({t:'change',i:2,why:'Hurt finger',n,o:5});changed=true;continue}
+      if(n===0&&!penned&&I.over===9){add({t:'pen',to:1,runs:5,why:'Ball hit kit left on court',n});penned=true}
+      const before=I.over;
+      add({...(special[n][k]||usual[(k*7+n*3)%usual.length])});k++;
+      I=replay(M)[n];
+      if(I.over>before)add({t:'ack'});
+    }
+    if(n===0)add({t:'next'});
+  }
+}
 const toss=(T,w)=>T.won==null?'':esc(w.teams[T.won].name)+' won the toss and chose to '+T.chose;
 function setupView(){
   const test=typeof testTeams==='function';
@@ -205,7 +243,7 @@ function setupView(){
     <button class="big" data-w="go">Start game</button>`;
   }
   if(next)h+=`<button class="big" data-w="next">${next}</button>`;
-  if(k==='fmt'&&test)h+=`<button data-w="demo" style="width:100%;margin-top:10px">Load demo match (one ball left)</button>`;
+  if(k==='fmt')h+=`<button data-w="demo" style="width:100%;margin-top:10px">Load demo match (one ball left)</button>`;
   h+=`<div class="warn">${esc(w.err)}</div></div>`;
   if(k!=='fmt')h+=`<button data-w="back" style="width:100%">← Back</button>`;
   return h;
