@@ -62,7 +62,7 @@ function replay(M,upto=M.events.length){
     fill();
     if(e.t==='ack')continue;
     // penalty runs count from when they are given, or wait for the innings still to come
-    if(e.t==='pen'){const J=inns.find(x=>x.bat===e.to);if(J){J.total+=e.runs;J.ex.pen+=e.runs}else held[e.to]+=e.runs;continue}
+    if(e.t==='pen'){const J=inns.find(x=>x.bat===e.to);if(J){J.total+=e.runs;J.ex.pen+=e.runs;if(S.fmt==='hardball'&&S.hb&&J.n===1&&J.total>inns[0].total)J.done=true}else held[e.to]+=e.runs;continue}
     if(e.t==='next'){if(I.n===0){I=make(1);inns.push(I)}continue}
     if(I.done)continue;
     if(e.t==='end'){I.done=true;continue}
@@ -99,22 +99,26 @@ function replay(M,upto=M.events.length){
     if(runs%2&&I.ns!==null)[I.s,I.ns]=[I.ns,I.s];
     let outIdx=null,replaced=false;
     if(e.w){
-      outIdx=(e.how==='Run out'&&e.out!=null&&(e.out===faced||e.out===non))?e.out:(e.who==='n'&&non!==null)?non:faced;
-      I.bats[outIdx].outs.push(e.how);I.wk++;
+      const runner=!soft&&S.hb&&non===null&&e.how==='Run out'&&e.who==='n';
+      outIdx=runner?6:(e.how==='Run out'&&e.out!=null&&(e.out===faced||e.out===non))?e.out:(e.who==='n'&&non!==null)?non:faced;
+      if(!runner)I.bats[outIdx].outs.push(e.how);I.wk++;
       if(bw&&e.how!=='Run out')bw.w++;
       const survivor=outIdx===faced?non:faced;
       if(soft){if(S.hb)[I.s,I.ns]=[I.ns,I.s];else{I.s=outIdx;I.ns=survivor}}
+      else if(runner)I.done=true;
       else{
         replaced=true;
         const rep=I.unused.length?I.unused.shift():I.ret.shift();
-        if(rep!==undefined){I.s=rep;I.ns=survivor;I.order.push(rep)}
+        if(rep!==undefined){I.s=rep;I.ns=survivor;if(!I.order.includes(rep))I.order.push(rep)}
         else if(survivor!==null){I.s=survivor;I.ns=null}
         else I.done=true;
       }
     }
+    let retiring=null;
     if(!soft&&br&&F.r>=25&&!F.retired&&!F.outs.length&&(I.unused.length||I.ret.length)){
       F.retired=true;
       const rep=I.unused.length?I.unused.shift():I.ret.shift();
+      retiring={who:faced,in:rep,runs:F.r};
       if(!I.order.includes(rep))I.order.push(rep);
       if(I.s===faced)I.s=rep;else if(I.ns===faced)I.ns=rep;
       I.ret.push(faced);
@@ -122,7 +126,8 @@ function replay(M,upto=M.events.length){
     const lastOver=I.over===S.overs-1;
     const counts=e.d==='ok'||!lastOver;
     if(counts)I.legal++;
-    I.log.push({over:overNo,ball:I.legal,striker,bowler:I.bowler,d:e.d,off,net:e.net,runs,thr,batRuns:br,extras:pen+ex,total:tot,score:I.total,wkt:e.w?e.how:'',out:outIdx,fielder:e.w?(e.fld??null):null,end:e.w&&e.how==='Run out'?e.end:''});
+    I.log.push({over:overNo,ball:I.legal,striker,bowler:I.bowler,d:e.d,off,net:e.net,runs,thr,batRuns:br,extras:pen+ex,total:tot,score:I.total,wkt:e.w?e.how:'',out:outIdx,fielder:e.w?(e.fld??null):null,end:e.w&&e.how==='Run out'?e.end:'',retiring});
+    if(!soft&&S.hb&&I.n===1&&I.total>inns[0].total)I.done=true;
     const capped=soft&&S.div===4&&lastOver&&I.log.filter(l=>l.over===overNo).length>=9;
     if(I.legal>=6||capped){
       I.over++;I.legal=0;if(bw)bw.overs++;I.bowler=null;
@@ -223,6 +228,38 @@ function loadDemo(){
     if(n===0)add({t:'next'});
   }
 }
+// the same for hardball: a chase that needs a boundary off the last ball
+function loadDemoHard(){
+  const d=demoTeams(newDraft());
+  M={id:Date.now(),setup:{fmt:'hardball',overs:10,start:0,lbw:true,hb:1,first:0,date:today(),won:0,chose:'bat',teams:d.teams.map((t,n)=>({name:t.name,players:t.players,cap:n?0:5,wk:n?4:5}))},events:[]};
+  const add=e=>M.events.push(stamp(e,M.events.length));
+  const B=(o={})=>({t:'ball',d:'ok',off:'bat',net:'none',runs:0,ot:0,w:false,how:'Bowled',who:'s',fld:null,end:'bat',...o});
+  const usual=[B({net:'side'}),B({net:'side',runs:1}),B(),B({net:'b4'}),B({net:'side'}),B({runs:1}),B({net:'side',runs:1}),B({net:'b6'}),B(),B({net:'side'})];
+  const special=[{6:B({d:'wd',off:'none'}),17:B({w:true,how:'Bowled'}),30:B({w:true,how:'Caught',fld:2}),44:B({w:true,how:'LBW'})},
+    {9:B({d:'nb'}),14:B({w:true,how:'Caught',fld:1}),33:B({w:true,how:'Stumped',fld:5}),47:B({w:true,how:'Run out',runs:1,fld:3})}];
+  for(let n=0;n<2;n++){
+    let k=0;
+    for(;;){
+      let I=replay(M)[n];
+      if(I.done||(n===1&&I.over===9&&I.legal===5))break;
+      if(I.bowler===null){
+        const i=I.over%6,wk=M.setup.teams[I.bowl].wk,keeper=i===wk?(wk+5)%6:wk;
+        if(I.keeper!==keeper)add({t:'keeper',i:keeper,n});
+        add({t:'bowler',i});continue}
+      const before=I.over;
+      add({...(special[n][k]||usual[(k*7+n*3)%usual.length])});k++;
+      if(n===1){
+        const all=replay(M),target=all[0].total,left=59-(all[1].over*6+all[1].legal);
+        // hold the chase just short, so it comes down to the last ball
+        if(all[1].total>target-3){M.events.pop();add(B())}
+        else if(target-3-all[1].total>left*3){M.events.pop();add(B({net:'b6'}))}
+      }
+      I=replay(M)[n];
+      if(I.over>before)add({t:'ack'});
+    }
+    if(n===0)add({t:'next'});
+  }
+}
 const toss=(T,w)=>T.won==null?'':esc(w.teams[T.won].name)+' won the toss and chose to '+T.chose;
 function setupView(){
   const test=typeof testTeams==='function';
@@ -260,7 +297,7 @@ function setupView(){
   }
   if(next)h+=`<button class="big" data-w="next">${next}</button>`;
   if(k==='fmt')h+=`<button data-a="lib" style="width:100%;margin-top:10px">📂 Saved games</button>`;
-  if(k==='fmt')h+=`<button data-w="demo" style="width:100%;margin-top:10px">Load demo match (one ball left)</button>`;
+  if(k==='fmt')h+=`<button data-w="demo" style="width:100%;margin-top:10px">Load softball demo (one ball left)</button><button data-w="demohard" style="width:100%;margin-top:6px">Load hardball demo (one ball left)</button>`;
   h+=`<div class="warn">${esc(w.err)}</div></div>`;
   if(k!=='fmt')h+=`<button data-w="back" style="width:100%">← Back</button>`;
   return h;
@@ -277,7 +314,7 @@ function wizard(act,v){
   readFields();
   const w=ui.w,i=STEPS.indexOf(w.step),T=w.teams[w.step[0]==='h'?0:1];w.err='';
   const move=()=>{w.step=w.back?'sum':STEPS[i+1];w.back=false};
-  if(act==='fmt'){w.fmt=v;w.lbw=v==='hardball'||w.div===1||w.div===2}
+  if(act==='fmt'){w.fmt=v;w.overs=v==='hardball'?10:12;w.lbw=v==='hardball'||w.div===1||w.div===2}
   else if(act==='div'){w.div=+v;w.lbw=w.div===1||w.div===2}
   else if(act==='lbw')w.lbw=!!v;
   else if(act==='won')w.won=+v;
@@ -290,7 +327,7 @@ function wizard(act,v){
   else if(act==='role'){T[!T.cap?'cap':'wk']=T.players[+v]}
   else if(act==='drop'){const [old]=T.players.splice(+v,1);if(T.cap===old)T.cap='';if(T.wk===old)T.wk='';keep();render();const f=document.getElementById('name');f.value=old;f.focus();return}
   else if(act==='goto'){w.step=v;w.back=true}
-  else if(act==='demo'){loadDemo();ui.w=null;fresh();save();keep();render();scrollTo(0,0);return}
+  else if(act==='demo'||act==='demohard'){(act==='demo'?loadDemo:loadDemoHard)();ui.w=null;fresh();save();keep();render();scrollTo(0,0);return}
   else if(act==='back'){w.step=w.back?'sum':STEPS[i-1];w.back=false}
   else if(act==='next'){
     if(w.step==='fmt'&&(!Number.isInteger(w.overs)||w.overs<1||(w.fmt==='softball'&&w.overs%3)))w.err=w.fmt==='softball'?'Softball overs must divide into three pairs.':'Enter a number of overs.';
@@ -354,7 +391,7 @@ function question(S,I,bat,bowl){
   if(k==='out')return['Was anyone out?',answers('out',[['','No'],...(P.path==='wd'?['Run out','Stumped','Hit wicket']:['Run out']).map(x=>[x,'Yes, '+x.toLowerCase()])])];
   if(k==='any')return['Were any runs scored as well?',answers('any',[['','No'],['1','Yes']])];
   if(k==='how')return['How were they out?',answers('how',HOWS.filter(x=>x!=='LBW'||S.lbw).map(x=>[x,x]))];
-  if(k==='who')return['Which batter is out?',answers('who',[['s',nm(I.s)+' (on strike)'],...(I.ns===null?[]:[['n',nm(I.ns)+' (non striker)']])])];
+  if(k==='who')return['Which batter is out?',answers('who',[['s',nm(I.s)+' (on strike)'],...(I.ns===null?(S.fmt==='hardball'&&S.hb?[['n','Runner (non striker)']]:[]):[['n',nm(I.ns)+' (non striker)']])])];
   if(k==='end')return['At which end?',answers('end',[['bat',"Batter's end"],['bowl',"Bowler's end"]])];
   if(k==='fld'){
     const q=D.how==='Caught'?'Who caught it?':D.how==='Stumped'?'Who is the wicketkeeper?':'Who was the fielder?';
@@ -372,13 +409,18 @@ function question(S,I,bat,bowl){
   if(!dead&&e.runs)parts.push(e.runs+(e.runs===1?' completed run':' completed runs'));
   if(!dead&&e.ot)parts.push('overthrow '+e.ot);
   let t=isDot(l)?'<p style="font-size:20px"><b>● Dot ball</b></p>':`<p style="font-size:20px">${parts.length?parts.join(' + ')+' = ':''}<b>${l.total} run${l.total===1?'':'s'}</b></p>`;
-  if(e.w)t+=`<p style="font-size:20px" class="warn">${nm(l.out)} out, ${e.how.toLowerCase()}${e.fld!==null?' ('+esc(bowl.players[e.fld])+')':''}</p>`;
+  if(e.w)t+=`<p style="font-size:20px" class="warn">${l.out===6?'Runner':nm(l.out)} out, ${e.how.toLowerCase()}${e.fld!==null?' ('+esc(bowl.players[e.fld])+')':''}</p>`;
+  if(l.retiring)t+=`<p class="warn">${nm(l.retiring.who)} retires on ${l.retiring.runs}. ${nm(l.retiring.in)} comes in.</p>`;
   if(F)t+=effect(list);
   else t+=`<p>${J.done?'This ends the innings.':J.over>I.over?'This ends the over.':nm(J.s)+' on strike next.'}</p>`;
   return['Is this right?',t+`<button class="big" data-a="ball">${F?'Save change':'Save'}</button>`];
 }
 const isDot=b=>b.d==='ok'&&!b.total&&!b.wkt;
 const describe=b=>isDot(b)?'Dot ball':(b.d==='wd'?'Wide, ':b.d==='nb'?'No ball, ':b.off==='bye'?'Bye, ':b.off==='lb'?'Leg bye, ':'')+b.total+(b.total===1?' run':' runs')+(b.wkt?', wicket':'');
+function need(S,first,I){
+  const runs=first.total+1-I.total,balls=(S.overs-I.over)*6-I.legal;
+  return runs>0?`Need ${runs} run${runs===1?'':'s'} from ${balls} ball${balls===1?'':'s'}`:'Target passed';
+}
 function result(S,inns){
   const [A,B]=inns,a=net(S,A),b=net(S,B),n=J=>esc(S.teams[J.bat].name);
   if(a===b)return'Match tied';
@@ -389,6 +431,12 @@ function result(S,inns){
 const table=(head,rows,foot)=>`<div style="overflow-x:auto"><table><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}${foot?`<tr style="font-weight:700">${foot.map(x=>`<td>${x}</td>`).join('')}</tr>`:''}</table></div>`;
 const overText=b=>Math.floor(b/6)+(b%6?'.'+b%6:'');
 // everything the scorecard shows for one innings, worked out once
+function howOut(S,J,i){
+  const b=J.bats[i],l=J.log.find(l=>l.wkt&&l.out===i),B=S.teams[J.bowl];
+  if(l)return l.wkt+(l.fielder!==null?' ('+B.players[l.fielder]+')':'')+(l.wkt!=='Run out'&&l.bowler!==null?', b '+B.players[l.bowler]:'');
+  return !b.batted?'dnb':b.retired&&J.ret.includes(i)?'Retired not out':'Not out';
+}
+const hardHead=['Batter','How out','Runs','Balls'];
 function card(S,inns,J){
   const T=S.teams[J.bat],order=[...J.order,...[0,1,2,3,4,5].filter(x=>!J.order.includes(x))],legal=l=>!(l.d!=='ok'&&l.over===S.overs);
   const bat=order.map(i=>{const b=J.bats[i];return{i,name:mark(S,J.bat,i,keeperFor(inns,S,J.bat)),in:b.batted,r:b.r,out:b.outs.length,net:b.r-5*b.outs.length,balls:b.b,outs:J.log.filter(l=>l.wkt&&l.out===i)}});
@@ -413,10 +461,10 @@ function playCricket(S,inns){
   h+=`<div class="card"><button class="big" data-a="pdfcard" style="margin-top:0">Open scorecard PDF</button>${waLink(resultText(S,inns),'Share result on WhatsApp')}<div class="mute">${esc(ui.msg)}</div></div>`;
   h+=`<div class="card"><h2>Teams</h2>${[0,1].map(t=>`<p><b>${esc(S.teams[t].name)}</b> (${t?'away':'home'})<br>${S.teams[t].players.map((p,i)=>mark(S,t,i,keeperFor(inns,S,t))).join(', ')}</p>`).join('')}<div class="mute">* captain, † wicketkeeper</div></div>`;
   inns.forEach((J,n)=>{const c=cards[n];
-    h+=`<div class="card"><h2>${esc(c.T.name)} batting</h2>${table(['Batter','Runs','Out','Net','Balls'],c.bat.map(b=>[b.name,b.in?b.r:'dnb',b.in?b.out:'',b.in?b.net:'',b.in?b.balls:'']),['Batters',c.sub,c.outs,c.sub-5*c.outs,c.balls])}
+    h+=`<div class="card"><h2>${esc(c.T.name)} batting</h2>${soft?table(['Batter','Runs','Out','Net','Balls'],c.bat.map(b=>[b.name,b.in?b.r:'dnb',b.in?b.out:'',b.in?b.net:'',b.in?b.balls:'']),['Batters',c.sub,c.outs,c.sub-5*c.outs,c.balls]):'<div class="wrap">'+table(hardHead,c.bat.map(b=>[b.name,esc(howOut(S,J,b.i)),b.in?b.r:'',b.in?b.balls:'']),['Batters','',c.sub,c.balls])+'</div>'}
     <h2>Extras (runs)</h2>${table(['Byes','Leg byes','Wides','No balls','Penalty','Total'],[[c.x.b,c.x.lb,c.x.w,c.x.nb,c.pen,c.extras]])}
     <p><b>Team total ${J.total}</b> gross, ${J.wk} wickets, ${c.overs} overs${soft?`, <b>${net(S,J)} net</b>`:''}${c.other?` (includes ${c.other} penalty runs from the other innings)`:''}</p>
-    ${J.log.some(l=>l.wkt)?'<h2>Dismissals</h2>'+'<div class="wrap">'+table(['Batter','How out','Fielder','Bowler','Over'],J.log.filter(l=>l.wkt).map(l=>[esc(c.T.players[l.out]),l.wkt,l.fielder===null?'-':esc(S.teams[J.bowl].players[l.fielder]),l.wkt==='Run out'||l.bowler===null?'-':esc(S.teams[J.bowl].players[l.bowler]),ballName(l)]))+'</div>':''}
+    ${J.log.some(l=>l.wkt)?'<h2>Dismissals</h2>'+'<div class="wrap">'+table(['Batter','How out','Fielder','Bowler','Over'],J.log.filter(l=>l.wkt).map(l=>[esc((c.T.players[l.out]??'Runner')),l.wkt,l.fielder===null?'-':esc(S.teams[J.bowl].players[l.fielder]),l.wkt==='Run out'||l.bowler===null?'-':esc(S.teams[J.bowl].players[l.bowler]),ballName(l)]))+'</div>':''}
     <h2>${esc(S.teams[J.bowl].name)} bowling</h2>${table(bowlHead,bowlRows(c),c.bowlTotal)}
     ${J.changes.length?'<p class="mute">'+changeNotes(S,J)+'</p>':''}
     ${M.events.filter(e=>e.t==='pen'&&e.to===J.bat).map(e=>`<p class="mute">${e.runs} penalty runs: ${esc(e.why)}</p>`).join('')}</div>`;
@@ -426,7 +474,7 @@ function playCricket(S,inns){
     const line=(a,b)=>[a,`<b>${b}</b>`];
     h+=`<div class="card"><h2>${esc(c.T.name)}: ${n?'2nd':'1st'} innings</h2>
     ${table(['',''],[line('Home',yes(J.bat===0)),...(S.won==null?[]:[line('Won toss',yes(S.won===J.bat))]),line('Batted first',yes(n===0)),line('Runs scored',J.total),line('Wickets',J.wk),...(soft?[line('Net score',net(S,J))]:[]),line('Overs',c.overs)])}
-    <h2>Batting</h2>${table(['Batter','Runs','Out'],c.bat.map(b=>[b.name,b.in?b.r:'',b.in?b.out:'']),['Sub total',c.sub,c.outs])}
+    <h2>Batting</h2>${soft?table(['Batter','Runs','Out'],c.bat.map(b=>[b.name,b.in?b.r:'',b.in?b.out:'']),['Sub total',c.sub,c.outs]):'<div class="wrap">'+table(['Batter','How out','Runs'],c.bat.map(b=>[b.name,esc(howOut(S,J,b.i)),b.in?b.r:'']),['Sub total','',c.sub])+'</div>'}
     ${table(['Extras','B','LB','W','NB','Pen'],[[`<b>${c.extras}</b>`,c.x.b,c.x.lb,c.x.w,c.x.nb,c.pen]])}
     ${table(['',''],[line('Provisional score',c.sub+c.extras),line('Penalties awarded in other innings',c.other),line(soft?'Total (starting at '+S.start+')':'Total',soft?net(S,J):J.total),line('Wickets',J.wk),line('Overs',c.overs)])}
     <h2>${esc(S.teams[J.bowl].name)} bowling</h2>${table(bowlHead,bowlRows(c),c.bowlTotal)}</div>`;
@@ -439,7 +487,7 @@ function ballRows(S,inns){
     return J.log.map(l=>{if(l.wkt)wk++;const x=l.extras;
       return{inn:n+1,team:T.name,over:l.over,ball:ballName(l),bowler:l.bowler===null?'':B.players[l.bowler],batter:T.players[l.striker],what:describe(l),total:l.total,
         bat:l.batRuns,b:l.d==='ok'&&l.off==='bye'?x:0,lb:l.d==='ok'&&l.off==='lb'?x:0,wd:l.d==='wd'?x:0,nb:l.d==='nb'?x:0,
-        out:l.wkt?T.players[l.out]:'',how:l.wkt,fielder:l.fielder===null?'':B.players[l.fielder],gross:l.score,net:S.fmt==='softball'?S.start+l.score-5*wk:l.score};});});
+        out:l.wkt?(T.players[l.out]??'Runner'):'',how:l.wkt,fielder:l.fielder===null?'':B.players[l.fielder],gross:l.score,net:S.fmt==='softball'?S.start+l.score-5*wk:l.score};});});
 }
 function csv(S,inns){
   const head=['Innings','Team','Over','Ball','Bowler','Batter','Description','Runs on ball','Bat runs','Byes','Leg byes','Wides','No balls','Batter out','How out','Fielder','Gross','Net'];
@@ -504,12 +552,15 @@ function cardDoc(S,inns){
   inns.forEach((J,n)=>{
     const T=S.teams[J.bat],B=S.teams[J.bowl],x=J.ex,c=card(S,inns,J);
     const who=(t,i)=>S.teams[t].players[i]+(S.teams[t].cap===i?' *':'')+(keeperFor(inns,S,t)===i?' †':'');
+    if(S.fmt==='softball'){
     out.push({head:`${T.name} batting (${n?'2nd':'1st'} innings)`},{w:[220,60,50,60,60],cols:['Batter','Runs','Out','Net','Balls'],
       rows:[0,1,2,3,4,5].map(i=>{const b=J.bats[i];return b.batted?[who(J.bat,i),b.r,b.outs.length,b.r-5*b.outs.length,b.b]:[who(J.bat,i),'dnb','','','']}),foot:['Batters',c.sub,c.outs,c.sub-5*c.outs,c.balls]});
+    }else out.push({head:`${T.name} batting (${n?'2nd':'1st'} innings)`},{w:[140,263,60,60],cols:hardHead,
+      rows:[0,1,2,3,4,5].map(i=>{const b=J.bats[i];return[who(J.bat,i),howOut(S,J,i),b.batted?b.r:'',b.batted?b.b:'']}),foot:['Batters','',c.sub,c.balls]});
     out.push({text:`Extras ${c.extras}: byes ${c.x.b}, leg byes ${c.x.lb}, wides ${c.x.w}, no balls ${c.x.nb}, penalty ${c.pen}`},
       {text:`Team total ${J.total} gross, ${J.wk} wickets, ${c.overs} overs`+(S.fmt==='softball'?`, ${net(S,J)} net (start ${S.start})`:''),bold:true});
     const outs=J.log.filter(l=>l.wkt);
-    if(outs.length)out.push({w:[160,85,118,120,40],cols:['Dismissals','How out','Fielder','Bowler','Over'],rows:outs.map(l=>[T.players[l.out],l.wkt,l.fielder===null?'-':B.players[l.fielder],l.wkt==='Run out'||l.bowler===null?'-':B.players[l.bowler],ballName(l)])});
+    if(outs.length)out.push({w:[160,85,118,120,40],cols:['Dismissals','How out','Fielder','Bowler','Over'],rows:outs.map(l=>[(T.players[l.out]??'Runner'),l.wkt,l.fielder===null?'-':B.players[l.fielder],l.wkt==='Run out'||l.bowler===null?'-':B.players[l.bowler],ballName(l)])});
     out.push({head:`${B.name} bowling`},{w:[220,60,60,60,50,50],cols:['Bowler','Overs','Runs','Wickets','Wd','NB'],
       rows:Object.entries(J.bowlers).map(([i,b])=>{const m=J.log.filter(l=>l.bowler===+i);return[who(J.bowl,+i),overText(b.balls)||'0',b.r,b.w,m.filter(l=>l.d==='wd').length,m.filter(l=>l.d==='nb').length]})});
     for(const e of M.events.filter(e=>e.t==='pen'&&e.to===J.bat))out.push({text:`${e.runs} penalty runs: ${e.why}`});
@@ -647,6 +698,7 @@ function matchView(){
   <div class="mute">Over ${I.over}.${I.legal} of ${S.overs}${soft?` · gross ${I.total} · wickets ${I.wk}`:''}${I.n===1?` · to beat ${scoreText(S,inns[0])}`:''}</div>
   ${I.log.length?`<div><b>Last ball: ${describe(I.log[I.log.length-1])}</b></div>`:''}
   ${I.n===1?`<div style="font-size:18px">Par ${at(S,inns[0],I.over+1,I.legal)}: <span class="${net(S,I)<at(S,inns[0],I.over+1,I.legal)?'warn':''}">${versus(net(S,I),at(S,inns[0],I.over+1,I.legal),esc(bat.name))}</span></div><div class="mute">Par is ${esc(bowl.name)}'s score at this stage.</div>`:''}
+  ${I.n===1&&S.fmt==='hardball'&&!I.done?`<div style="font-size:20px;font-weight:700">${need(S,inns[0],I)}</div>`:''}
   <div class="mute">${saveOK?'Saved on this phone':'<span class="warn">NOT saving on this phone. Do not close the page.</span>'}</div></div>`;
   if(!I.done&&I.s===null){
     const free=bat.players.map((p,x)=>[x,p]).filter(([x])=>!I.order.includes(x));
@@ -687,9 +739,12 @@ function matchView(){
     <p><b>${runs}</b> run${runs===1?'':'s'} in the over, <b>${w}</b> wicket${w===1?'':'s'}${soft&&w?` (net change ${runs-5*w>0?'+':''}${runs-5*w})`:''}</p>
     ${I.n===1?(()=>{const F=inns[0],par=at(S,F,I.over+1,0),f=F.log.filter(l=>l.over===I.over),fr=f.reduce((t,l)=>t+l.total,0),fw=f.filter(l=>l.wkt).length;
       return `<p style="font-size:18px">Par ${par}: ${versus(net(S,I),par,esc(bat.name))}</p><p class="mute">${esc(bowl.name)} in over ${I.over}: ${fr} run${fr===1?'':'s'}, ${fw} wicket${fw===1?'':'s'}</p>`})():''}
+    ${I.n===1&&!soft&&!I.done?`<p style="font-size:18px;font-weight:700">${need(S,inns[0],I)}</p>`:''}
     <div class="mute">${soft?`Gross ${I.total}, wickets ${I.wk}. `:''}${I.done?'Innings complete.':I.s===null?'Next: pick the new pair.':'On Strike next: '+name(I.s)}</div>
     <button class="big" data-a="ack">Confirm score</button><button data-a="undo" style="width:100%;margin-top:6px">↩ Undo last ball</button></div></div>`;
   }
+  const gone=!I.done&&I.log.length&&I.log[I.log.length-1].retiring;
+  if(gone)h+=`<div class="card warn"><b>${esc(bat.players[gone.who])} retires on ${gone.runs}.</b> ${esc(bat.players[gone.in])} comes in.</div>`;
   const overPending=le&&le.t==='ball'&&I.legal===0&&I.over>0;
   if(I.n===1&&I.done&&!overPending&&ui.closed!==M.id){
     h+=`<div role="dialog" aria-modal="true" style="position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9"><div class="card" style="width:100%;max-width:420px;text-align:center">
@@ -705,7 +760,7 @@ function matchView(){
   for(const J of inns){
     const T=S.teams[J.bat],B=S.teams[J.bowl];
     h+=`<div class="card"><h2>${esc(T.name)} batting: ${scoreText(S,J)}</h2><table><tr><th>Batter</th><th>Runs</th><th>Balls</th><th>Outs</th></tr>${[...J.order,...[0,1,2,3,4,5].filter(x=>!J.order.includes(x))].map(i=>[J.bats[i],i]).map(([b,i])=>`<tr><td>${mark(S,J.bat,i,keeperFor(inns,S,J.bat))}</td><td>${b.batted?b.r:'dnb'}</td><td>${b.batted?b.b:''}</td><td>${b.outs.length||(b.retired?'ret':'')}</td></tr>`).join('')}</table>
-    <div class="mute">${J.log.filter(l=>l.wkt).map(l=>'Over '+l.over+', ball '+(l.d!=='ok'&&l.over===S.overs?l.ball+1:l.ball)+': '+esc(T.players[l.out])+', '+l.wkt+(l.fielder!==null?' ('+esc(B.players[l.fielder])+')':'')+(l.end?(l.end==='bat'?", batter's end":", bowler's end"):'')).join('<br>')}</div>
+    <div class="mute">${J.log.filter(l=>l.wkt).map(l=>'Over '+l.over+', ball '+(l.d!=='ok'&&l.over===S.overs?l.ball+1:l.ball)+': '+esc((T.players[l.out]??'Runner'))+', '+l.wkt+(l.fielder!==null?' ('+esc(B.players[l.fielder])+')':'')+(l.end?(l.end==='bat'?", batter's end":", bowler's end"):'')).join('<br>')}</div>
     <div class="mute">Extras: wides ${J.ex.w}, no balls ${J.ex.nb}, byes ${J.ex.b}, leg byes ${J.ex.lb}, penalty ${J.ex.pen}</div>
     <h2>${esc(B.name)} bowling</h2><table><tr><th>Bowler</th><th>Balls</th><th>Runs</th><th>Wkts</th></tr>${Object.entries(J.bowlers).map(([i,b])=>`<tr><td>${mark(S,J.bowl,+i,J.keeper)}</td><td>${b.balls}</td><td>${b.r}</td><td>${b.w}</td></tr>`).join('')}</table><div class="mute">${changeNotes(S,J)}</div></div>`;
   }
