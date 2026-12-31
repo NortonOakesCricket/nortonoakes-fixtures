@@ -178,9 +178,10 @@ const clubCode=()=>{try{return localStorage.getItem(CODE)||''}catch(e){return ''
 async function club(path,body){
   const typed=document.getElementById('clubcode'),code=typed?typed.value.trim():clubCode();
   if(!code)throw new Error('Enter the club passcode');
+  if(/[^\x20-\x7e]/.test(code))throw new Error('Use only plain letters, numbers and hyphens in the passcode');
   let r;
   try{r=await fetch(CLUB_URL+path,{method:body?'POST':'GET',headers:{'X-Club-Code':code,...(body?{'Content-Type':'application/json'}:{})},body})}
-  catch(e){throw new Error('No connection. The game is still on this phone, so try again later.')}
+  catch(e){throw new Error((navigator.onLine===false?'No connection.':'Could not reach the club store.')+' The game is still on this phone, so try again later.')}
   if(r.status===401){try{localStorage.removeItem(CODE)}catch(e){}throw new Error('Wrong passcode')}
   if(!r.ok)throw new Error('The club store did not accept it ('+r.status+'). Try again.')
   try{localStorage.setItem(CODE,code)}catch(e){}
