@@ -85,8 +85,9 @@ function replay(M,upto=M.events.length){
     defaultPair();
     const faced=I.s,non=I.ns,pen=e.d==='ok'?0:2;
     const off=e.d==='wd'?'none':e.off,isBat=off==='bat',dead=isBat&&(e.net==='b4'||e.net==='b6');
-    const runs=dead?0:e.runs,thr=dead?0:(e.ot??(e.thr?1:0));
-    const netPts=e.net==='none'?0:isBat?(e.net==='b4'?4:e.net==='b6'?6:1):1;
+    const runs=dead||(S.hb&&e.w&&e.how==='Caught')?0:e.runs,thr=dead||(S.hb&&e.w&&e.how==='Caught')?0:(e.ot??(e.thr?1:0));
+    const catchOut=S.hb&&e.w&&e.how==='Caught';
+    const netPts=catchOut?0:e.net==='none'?0:isBat?(e.net==='b4'?4:e.net==='b6'?6:1):1;
     const sum=netPts+2*runs+thr,br=isBat?sum:0,ex=isBat?0:sum,tot=pen+br+ex;
     const F=I.bats[faced];F.batted=true;if(non!==null)I.bats[non].batted=true;
     F.b++;F.r+=br;if(e.d==='wd')F.wd++;
@@ -102,7 +103,7 @@ function replay(M,upto=M.events.length){
       I.bats[outIdx].outs.push(e.how);I.wk++;
       if(bw&&e.how!=='Run out')bw.w++;
       const survivor=outIdx===faced?non:faced;
-      if(soft){I.s=outIdx;I.ns=survivor}
+      if(soft){if(S.hb)[I.s,I.ns]=[I.ns,I.s];else{I.s=outIdx;I.ns=survivor}}
       else{
         replaced=true;
         const rep=I.unused.length?I.unused.shift():I.ret.shift();
@@ -122,7 +123,8 @@ function replay(M,upto=M.events.length){
     const counts=e.d==='ok'||!lastOver;
     if(counts)I.legal++;
     I.log.push({over:overNo,ball:I.legal,striker,bowler:I.bowler,d:e.d,off,net:e.net,runs,thr,batRuns:br,extras:pen+ex,total:tot,score:I.total,wkt:e.w?e.how:'',out:outIdx,fielder:e.w?(e.fld??null):null,end:e.w&&e.how==='Run out'?e.end:''});
-    if(I.legal>=6){
+    const capped=soft&&S.div===4&&lastOver&&I.log.filter(l=>l.over===overNo).length>=9;
+    if(I.legal>=6||capped){
       I.over++;I.legal=0;if(bw)bw.overs++;I.bowler=null;
       if(I.ns!==null)[I.s,I.ns]=[I.ns,I.s];
       if(soft){const per=S.overs/3;if(I.over%per===0&&I.over<S.overs){I.s=null;I.ns=null}}
@@ -182,7 +184,7 @@ const chips=(key,opts)=>'<div class="row">'+opts.map(([v,l])=>`<button data-k="$
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const nice=d=>d?new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'';
 const STEPS=['fmt','hn','hp','an','ap','date','toss','sum'];
-const newDraft=()=>({step:'fmt',fmt:'',overs:12,start:200,lbw:false,teams:[{name:'',players:[]},{name:'',players:[]}],date:'',won:null,chose:null,back:false,err:''});
+const newDraft=()=>({step:'fmt',fmt:'',overs:12,start:200,lbw:false,div:0,teams:[{name:'',players:[]},{name:'',players:[]}],date:'',won:null,chose:null,back:false,err:''});
 function demoTeams(d){
   d.teams=[{name:'Demo Lions',players:['Ava Ash','Bea Birch','Cara Cedar','Dot Elm','Eve Fir','Fay Gorse']},
     {name:'Demo Owls',players:['Gia Hazel','Hana Ivy','Isla Juniper','Jo Kale','Kit Larch','Lou Maple']}];
@@ -192,7 +194,7 @@ function demoTeams(d){
 function loadDemo(){
   const d=demoTeams(newDraft());
   const notes=[{0:'red bat',2:'short sleeves',5:'glasses'},{1:'pink headband',3:'tall, long sleeves'}];
-  M={id:Date.now(),setup:{fmt:'softball',overs:12,start:200,lbw:false,first:0,date:today(),won:0,chose:'bat',teams:d.teams.map((t,n)=>({name:t.name,players:t.players,cap:n?0:5,wk:n?4:5,notes:notes[n]}))},events:[]};
+  M={id:Date.now(),setup:{fmt:'softball',overs:12,start:200,lbw:false,hb:1,first:0,date:today(),won:0,chose:'bat',teams:d.teams.map((t,n)=>({name:t.name,players:t.players,cap:n?0:5,wk:n?4:5,notes:notes[n]}))},events:[]};
   const add=e=>M.events.push(stamp(e,M.events.length));
   const B=(o={})=>({t:'ball',d:'ok',off:'bat',net:'none',runs:0,ot:0,w:false,how:'Bowled',who:'s',fld:null,end:'bat',...o});
   const usual=[B(),B({net:'side'}),B({net:'side',runs:1}),B(),B({runs:1}),B({net:'side'}),B({net:'side',runs:2}),B({net:'b4'}),B({runs:1,ot:1}),B({net:'side'})];
@@ -232,7 +234,7 @@ function setupView(){
   let h=`<h1>New game</h1><div class="mute">Step ${STEPS.indexOf(k)+1} of ${STEPS.length}</div><div class="card">`,next='';
   if(k==='fmt'){
     h+=`<b style="font-size:20px">Which format?</b><div class="row" style="margin-top:6px">${choice('fmt','softball','Softball',w.fmt==='softball')}${choice('fmt','hardball','Hardball',w.fmt==='hardball')}</div>`;
-    if(w.fmt){h+=`<h2>Overs per innings</h2><input id="overs" type="number" inputmode="numeric" min="1" value="${w.overs}">${w.fmt==='softball'?`<h2>Starting score</h2><input id="start" type="number" inputmode="numeric" value="${w.start}">`:''}<h2>LBW</h2><div class="row">${choice('lbw','','Off',!w.lbw)}${choice('lbw','1','On (higher leagues)',w.lbw)}</div>`;next='Next'}
+    if(w.fmt){h+=`<h2>Overs per innings</h2><input id="overs" type="number" inputmode="numeric" min="1" value="${w.overs}">${w.fmt==='softball'?`<h2>Starting score</h2><input id="start" type="number" inputmode="numeric" value="${w.start}">`:''}${w.fmt==='softball'?`<h2>Division</h2><div class="row">${[1,2,3,4,5,0].map(d=>choice('div',d,d||'Other',(w.div||0)===d)).join('')}</div><div class="mute">Sets LBW. Division 4 also caps the final over at 9 balls.</div>`:''}<h2>LBW</h2><div class="row">${choice('lbw','','Off',!w.lbw)}${choice('lbw','1','On (higher leagues)',w.lbw)}</div>`;next='Next'}
   }else if(k==='hn'||k==='an'){
     h+=`<b style="font-size:20px">${label} team name?</b><input id="name" autocomplete="off" value="${esc(T.name)}" style="margin-top:6px">`;next='Next';
   }else if(k==='hp'||k==='ap'){
@@ -250,7 +252,7 @@ function setupView(){
   }else{
     const edit=(to)=>`<button data-w="goto" data-v="${to}" style="float:right;min-height:32px;padding:2px 10px">Change</button>`;
     h+=`<b style="font-size:20px">Check the game</b>
-    <h2>${edit('fmt')}Format</h2><div>${w.fmt==='softball'?'Softball':'Hardball'}, ${w.overs} overs${w.fmt==='softball'?', start '+w.start:''}, LBW ${w.lbw?'on':'off'}</div>
+    <h2>${edit('fmt')}Format</h2><div>${w.fmt==='softball'?'Softball':'Hardball'}, ${w.overs} overs${w.fmt==='softball'?', start '+w.start:''}${w.fmt==='softball'&&w.div?', Division '+w.div:''}, LBW ${w.lbw?'on':'off'}</div>
     ${[0,1].map(i=>`<h2>${edit(i?'ap':'hp')}${i?'Away':'Home'}: ${esc(w.teams[i].name)}</h2><div>${list(w.teams[i])}</div>`).join('')}
     <h2>${edit('date')}Date</h2><div>${nice(w.date)}</div>
     <h2>${edit('toss')}Toss</h2><div>${toss(w,w)}. <b>${esc(w.teams[w.chose==='bat'?w.won:1-w.won].name)} bat first.</b></div>
@@ -275,7 +277,8 @@ function wizard(act,v){
   readFields();
   const w=ui.w,i=STEPS.indexOf(w.step),T=w.teams[w.step[0]==='h'?0:1];w.err='';
   const move=()=>{w.step=w.back?'sum':STEPS[i+1];w.back=false};
-  if(act==='fmt')w.fmt=v;
+  if(act==='fmt'){w.fmt=v;w.lbw=v==='hardball'||w.div===1||w.div===2}
+  else if(act==='div'){w.div=+v;w.lbw=w.div===1||w.div===2}
   else if(act==='lbw')w.lbw=!!v;
   else if(act==='won')w.won=+v;
   else if(act==='chose')w.chose=v;
@@ -296,7 +299,7 @@ function wizard(act,v){
     else move();
   }
   else if(act==='go'){
-    M={id:Date.now(),setup:{fmt:w.fmt,overs:w.overs,start:w.fmt==='softball'?w.start:0,lbw:w.lbw,first:w.chose==='bat'?w.won:1-w.won,teams:w.teams.map(t=>({name:t.name,players:t.players,cap:t.players.indexOf(t.cap),wk:t.players.indexOf(t.wk)})),date:w.date,won:w.won,chose:w.chose},events:[]};
+    M={id:Date.now(),setup:{fmt:w.fmt,overs:w.overs,start:w.fmt==='softball'?w.start:0,lbw:w.lbw,div:w.fmt==='softball'?w.div||0:0,hb:1,first:w.chose==='bat'?w.won:1-w.won,teams:w.teams.map(t=>({name:t.name,players:t.players,cap:t.players.indexOf(t.cap),wk:t.players.indexOf(t.wk)})),date:w.date,won:w.won,chose:w.chose},events:[]};
     ui.w=null;fresh();save();
   }
   keep();render();
@@ -577,7 +580,7 @@ function effect(events){
 function bowlingIssues(b){
   const S=M.setup;let t='';
   b.forEach(J=>S.teams[J.bowl].players.forEach((p,x)=>{if(oversBy(J,x)>3)t+=`<p class="warn">${esc(p)} would bowl ${oversBy(J,x)} overs. The limit is 3.</p>`}));
-  b.forEach((J,n)=>{for(let o=0;o<S.overs;o++){const p=J.log.find(l=>l.over===o+1),q=J.log.find(l=>l.over===o);if(p&&q&&p.bowler!==null&&p.bowler===q.bowler)t+=`<p class="warn">${esc(S.teams[J.bowl].players[p.bowler])} would bowl overs ${o} and ${o+1} in a row.</p>`}});
+  b.forEach((J,n)=>{for(let o=0;o<S.overs;o++){const p=J.log.find(l=>l.over===o+1),q=J.log.find(l=>l.over===o);if(p&&q&&p.bowler!==null&&p.bowler===q.bowler&&!J.changes.some(c=>c.over===o+1))t+=`<p class="warn">${esc(S.teams[J.bowl].players[p.bowler])} would bowl overs ${o} and ${o+1} in a row.</p>`}});
   return t;
 }
 function change(events){ui.undoFix=JSON.stringify(M.events);M.events=events;save()}
@@ -663,7 +666,7 @@ function matchView(){
       ${P||ui.ch?'':`<label class="mute" style="display:flex;align-items:center;gap:6px;margin-bottom:6px">Keeper <select data-keeper style="flex:1">${I.keeper==null?'<option value="">Not set</option>':''}${bowl.players.map((p,x)=>`<option value="${x}" ${x===I.keeper?'selected':''}>${esc(p)}${plain(I.bowl,x)}</option>`).join('')}</select></label>${I.keeper===I.bowler?'<div class="warn">The keeper is bowling. Choose who has the gloves.</div>':''}`}`;
       if(ui.ch){
         const c=ui.ch;
-        h+=`<h2>Who takes over${begun?' for the rest of the over':''}?</h2><div class="row">${bowl.players.map((p,x)=>{const n=oversBy(I,x),no=x===I.bowler||inPrevious(I,x)||(n>=3&&!I.log.some(l=>l.over===I.over+1&&l.bowler===x));return`<button data-ch="${x}" class="${c.i===x?'on':''}" ${no?'disabled':''}>${esc(p)} (${n})${tag(I.bowl,x)}</button>`}).join('')}</div>
+        h+=`<h2>Who takes over${begun?' for the rest of the over':''}?</h2><div class="row">${bowl.players.map((p,x)=>{const n=oversBy(I,x),no=x===I.bowler||(!S.hb&&inPrevious(I,x))||(n>=3&&!I.log.some(l=>l.over===I.over+1&&l.bowler===x));return`<button data-ch="${x}" class="${c.i===x?'on':''}" ${no?'disabled':''}>${esc(p)} (${n})${tag(I.bowl,x)}</button>`}).join('')}</div>
         ${begun?`<h2>Why the change?</h2><div class="row">${['Injury','Unwell','Umpire instruction'].map(x=>`<button data-why="${x}">${x}</button>`).join('')}</div><input id="why" placeholder="Note" value="${esc(c.why)}" style="margin-top:6px">`:''}
         <div class="warn">${esc(c.err||'')}</div><button class="big" data-a="chsave">Change bowler</button><button data-a="chcancel" style="width:100%;margin-top:6px">Cancel</button></div>`;
       }else if(!P){
