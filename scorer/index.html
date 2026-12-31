@@ -27,6 +27,7 @@ a.wa{display:block;text-align:center;text-decoration:none;font-weight:700;backgr
 .tag{display:inline-block;background:var(--lav);color:#14163a;border-radius:8px;padding:0 6px;font-size:12px;font-weight:600;text-transform:none}
 .wrap td,.wrap th{white-space:normal;text-align:left;vertical-align:top}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+.pc td,.pc th{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -126,7 +127,8 @@ function replay(M,upto=M.events.length){
     const lastOver=I.over===S.overs-1;
     const counts=e.d==='ok'||!lastOver;
     if(counts)I.legal++;
-    I.log.push({over:overNo,ball:I.legal,striker,bowler:I.bowler,d:e.d,off,net:e.net,runs,thr,batRuns:br,extras:pen+ex,total:tot,score:I.total,wkt:e.w?e.how:'',out:outIdx,fielder:e.w?(e.fld??null):null,end:e.w&&e.how==='Run out'?e.end:'',retiring});
+    const mate=outIdx===null?null:outIdx===faced?non:faced;
+    I.log.push({at:[faced,non],mate,mateRuns:mate===null?null:I.bats[mate].r,over:overNo,ball:I.legal,striker,bowler:I.bowler,d:e.d,off,net:e.net,runs,thr,batRuns:br,extras:pen+ex,total:tot,score:I.total,wkt:e.w?e.how:'',out:outIdx,fielder:e.w?(e.fld??null):null,end:e.w&&e.how==='Run out'?e.end:'',retiring});
     if(!soft&&S.hb&&I.n===1&&I.total>inns[0].total)I.done=true;
     const capped=soft&&S.div===4&&lastOver&&I.log.filter(l=>l.over===overNo).length>=9;
     if(I.legal>=6||capped){
@@ -455,6 +457,26 @@ const bowlHead=['Bowler','Ov','Md','Runs','Wkts','Wd','NB'];
 const bowlRows=c=>c.bowl.map(b=>[b.name,overText(b.balls),b.m,b.r,b.w,b.wd,b.nb]);
 const backBar=(other,label)=>`<div class="row" style="margin-bottom:8px"><button data-a="pcback">← Back to scoring</button><button data-a="${other}">${label}</button></div>`;
 function matchHead(S){return `<div class="card"><b>${esc(S.teams[0].name)} v ${esc(S.teams[1].name)}</b>${S.date?`<div>${nice(S.date)}</div><div class="mute">${toss(S,S)}</div>`:''}</div>`}
+// the hardball result screens on Play-Cricket, field for field and in their order
+function pcHard(S,J,n,c){
+  const B=S.teams[J.bowl],yes=v=>v?'Yes':'No',line=(a,b)=>[a,`<b>${b}</b>`],who=(T,i)=>i===null||i===undefined?'':esc(T.players[i]??'Runner');
+  const wide=(head,rows,foot)=>'<div class="wrap pc">'+table(head,rows,foot)+'</div>';
+  const overs=J.over+'.'+J.legal,four=(i,net)=>J.log.filter(l=>l.striker===i&&l.off==='bat'&&l.net===net&&l.batRuns>0).length;
+  const title=w=>w.split(' ').map(x=>x==='LBW'?x:x[0].toUpperCase()+x.slice(1)).join(' ');
+  const bat=c.bat.map((b,k)=>{const l=J.log.find(l=>l.wkt&&l.out===b.i);
+    const how=l?l.wkt:!b.in?'Did not bat':J.bats[b.i].retired&&J.ret.includes(b.i)?'Retired not out':'Not out';
+    return[k+1,b.name,title(how),l?who(B,l.fielder):'',l&&l.wkt!=='Run out'?who(B,l.bowler):'',b.in?b.r:'',b.in?four(b.i,'b4'):'',b.in?four(b.i,'b6'):'',b.in?b.balls:'']});
+  const falls=J.log.filter(l=>l.wkt).map((l,k)=>[k+1,l.score,who(c.T,l.out),who(c.T,l.mate),l.mateRuns??'']);
+  const bowl=c.bowl.map(b=>[b.name,Math.floor(b.balls/6)+'.'+b.balls%6,b.m,b.r,b.w,b.wd,b.nb]),t=c.bowlTotal;
+  return `<div class="card"><h2>${esc(c.T.name)}: ${n?'2nd':'1st'} innings</h2>
+    ${table(['',''],[line('Home',yes(J.bat===0)),...(S.won==null?[]:[line('Won toss',yes(S.won===J.bat))]),line('Batted first',yes(n===0)),line('Runs',J.total),line('Wickets',J.wk),line('Overs',overs),line('Scheduled overs',S.overs+'.0'),line('Penalty points','0.0')])}
+    <h2>Batting</h2>${wide(['#','Name','How out','Fielder','Bowler','Runs','4s','6s','Balls'],bat)}
+    ${table(['',''],[line('Sub total',c.sub)])}
+    ${table(['B','LB','W','NB','PR','Extras'],[[c.x.b,c.x.lb,c.x.w,c.x.nb,c.pen,`<b>${c.extras}</b>`]])}
+    ${table(['',''],[line('Provisional score',c.sub+c.extras),line('Penalties awarded in other innings',c.other),line('Total',J.total),line('Wickets',J.wk),line('Overs',overs)])}
+    <h2>Fall of wickets</h2>${falls.length?wide(['Wicket','Score','Batter out','Batter not out','Not out batter score'],falls):'<p class="mute">No wickets</p>'}
+    <h2>${esc(B.name)} bowling</h2>${wide(['Bowler','Overs','Maidens','Runs','Wickets','Wides','No balls'],bowl,['Sub total',...t.slice(1)])}</div>`;
+}
 function playCricket(S,inns){
   const soft=S.fmt==='softball',cards=inns.map(J=>card(S,inns,J));
   let h=backBar('bbb','Ball by ball')+matchHead(S);
@@ -465,12 +487,14 @@ function playCricket(S,inns){
     <h2>Extras (runs)</h2>${table(['Byes','Leg byes','Wides','No balls','Penalty','Total'],[[c.x.b,c.x.lb,c.x.w,c.x.nb,c.pen,c.extras]])}
     <p><b>Team total ${J.total}</b> gross, ${J.wk} wickets, ${c.overs} overs${soft?`, <b>${net(S,J)} net</b>`:''}${c.other?` (includes ${c.other} penalty runs from the other innings)`:''}</p>
     ${J.log.some(l=>l.wkt)?'<h2>Dismissals</h2>'+'<div class="wrap">'+table(['Batter','How out','Fielder','Bowler','Over'],J.log.filter(l=>l.wkt).map(l=>[esc((c.T.players[l.out]??'Runner')),l.wkt,l.fielder===null?'-':esc(S.teams[J.bowl].players[l.fielder]),l.wkt==='Run out'||l.bowler===null?'-':esc(S.teams[J.bowl].players[l.bowler]),ballName(l)]))+'</div>':''}
+    ${extraHtml(S,J)}
     <h2>${esc(S.teams[J.bowl].name)} bowling</h2>${table(bowlHead,bowlRows(c),c.bowlTotal)}
     ${J.changes.length?'<p class="mute">'+changeNotes(S,J)+'</p>':''}
     ${M.events.filter(e=>e.t==='pen'&&e.to===J.bat).map(e=>`<p class="mute">${e.runs} penalty runs: ${esc(e.why)}</p>`).join('')}</div>`;
   });
   h+=`<p style="font-size:18px;font-weight:700">For Play-Cricket entry</p>`;
   inns.forEach((J,n)=>{const c=cards[n],yes=v=>v?'Yes':'No';
+    if(!soft){h+=pcHard(S,J,n,c);return}
     const line=(a,b)=>[a,`<b>${b}</b>`];
     h+=`<div class="card"><h2>${esc(c.T.name)}: ${n?'2nd':'1st'} innings</h2>
     ${table(['',''],[line('Home',yes(J.bat===0)),...(S.won==null?[]:[line('Won toss',yes(S.won===J.bat))]),line('Batted first',yes(n===0)),line('Runs scored',J.total),line('Wickets',J.wk),...(soft?[line('Net score',net(S,J))]:[]),line('Overs',c.overs)])}
@@ -546,6 +570,36 @@ function makePdf(blocks){
   return Uint8Array.from(out,ch=>ch.charCodeAt(0));
 }
 const pdfTop=(S,inns)=>resultText(S,inns).replace(/\*/g,'').split('\n').map((t,i)=>i?{text:t}:{title:t});
+// pair totals, partnerships and batting spells, shared by the scorecard view and the PDF
+function extraTables(S,J){
+  const T=S.teams[J.bat],name=i=>i===null?'runner':T.players[i],out=[];
+  const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0),mine=(ls,i)=>sum(ls.filter(l=>l.striker===i),l=>l.batRuns);
+  const groups=key=>{const g=[];for(const l of J.log){const k=key(l);if(!g.length||g[g.length-1].k!==k)g.push({k,ls:[]});g[g.length-1].ls.push(l)}return g};
+  const both=ls=>[...new Set(ls.flatMap(l=>l.at))].filter(x=>x!==null).map(i=>name(i)+' '+mine(ls,i)).join(' & ');
+  if(!J.log.length)return out;
+  if(S.fmt==='softball'){
+    const per=S.overs/3,g=groups(l=>Math.floor((l.over-1)/per));
+    const rows=g.map(q=>{const r=sum(q.ls,l=>l.total),w=q.ls.filter(l=>l.wkt).length;return[q.k+1,both(q.ls),(q.k*per+1)+'-'+(q.k+1)*per,r,w,r-5*w]});
+    out.push({title:'Runs per pair',w:[34,279,60,50,50,50],cols:['Pair','Batters and own runs','Overs','Runs','Wkts','Net'],rows,
+      foot:['','Total','',sum(rows,r=>r[3]),sum(rows,r=>r[4]),sum(rows,r=>r[5])]});
+  }else{
+    const g=groups(l=>l.at.map(x=>x??6).sort().join('-'));
+    out.push({title:'Partnerships',w:[22,240,36,36,36,34,119],cols:['#','Batters and own runs','From','To','Runs','Balls','Ended'],
+      rows:g.map((q,k)=>{const z=q.ls[q.ls.length-1];return[k+1,both(q.ls),ballName(q.ls[0]),ballName(z),sum(q.ls,l=>l.total),q.ls.length,
+        z.wkt?name(z.out===6?null:z.out)+' out':z.retiring?name(z.retiring.who)+' retired':k<g.length-1?'Changed':'Not out']})});
+    const ids=[...new Set(J.log.filter(l=>l.retiring).map(l=>l.retiring.who))],rows=[];
+    for(const i of ids){
+      let total=0,n=0;
+      groups(l=>l.at.includes(i)).filter(q=>q.k).forEach(q=>{const z=q.ls[q.ls.length-1],r=mine(q.ls,i);total+=r;
+        rows.push([name(i),++n,ballName(q.ls[0]),ballName(z),r,q.ls.filter(l=>l.striker===i).length,total,
+          z.out===i?z.wkt:z.retiring&&z.retiring.who===i?'Retired not out':'Not out'])});
+    }
+    if(rows.length)out.push({title:'Retirements and spells',w:[140,36,36,36,36,34,46,159],cols:['Batter','Spell','From','To','Runs','Balls','Total','Ended'],rows});
+  }
+  if(J.ex.pen)out.push({note:'Penalty runs are not included in these tables.'});
+  return out;
+}
+const extraHtml=(S,J)=>extraTables(S,J).map(t=>t.note?`<p class="mute">${t.note}</p>`:`<h2>${t.title}</h2><div class="wrap pc">${table(t.cols,t.rows.map(r=>r.map(x=>esc(String(x)))),t.foot)}</div>`).join('');
 function cardDoc(S,inns){
   const out=pdfTop(S,inns);
   if(S.won!=null)out.push({text:unesc(toss(S,S))});
@@ -561,6 +615,7 @@ function cardDoc(S,inns){
       {text:`Team total ${J.total} gross, ${J.wk} wickets, ${c.overs} overs`+(S.fmt==='softball'?`, ${net(S,J)} net (start ${S.start})`:''),bold:true});
     const outs=J.log.filter(l=>l.wkt);
     if(outs.length)out.push({w:[160,85,118,120,40],cols:['Dismissals','How out','Fielder','Bowler','Over'],rows:outs.map(l=>[(T.players[l.out]??'Runner'),l.wkt,l.fielder===null?'-':B.players[l.fielder],l.wkt==='Run out'||l.bowler===null?'-':B.players[l.bowler],ballName(l)])});
+    for(const t of extraTables(S,J))out.push(...(t.note?[{text:t.note}]:[{head:t.title},{w:t.w,cols:t.cols,rows:t.rows,foot:t.foot}]));
     out.push({head:`${B.name} bowling`},{w:[220,60,60,60,50,50],cols:['Bowler','Overs','Runs','Wickets','Wd','NB'],
       rows:Object.entries(J.bowlers).map(([i,b])=>{const m=J.log.filter(l=>l.bowler===+i);return[who(J.bowl,+i),overText(b.balls)||'0',b.r,b.w,m.filter(l=>l.d==='wd').length,m.filter(l=>l.d==='nb').length]})});
     for(const e of M.events.filter(e=>e.t==='pen'&&e.to===J.bat))out.push({text:`${e.runs} penalty runs: ${e.why}`});
