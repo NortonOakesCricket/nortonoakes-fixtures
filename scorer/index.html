@@ -226,6 +226,15 @@ function libView(){
     <div class="row" style="margin-top:6px"><button data-open="${m.id}" style="font-weight:700">Open</button>${open?'':`<button data-del="${m.id}">${ui.del===String(m.id)?'Tap again to delete':'Delete'}</button>`}</div></div>`}).join('');
   return `<h1>Saved games</h1><div class="mute">Kept on this phone only. Each game saves as you score.</div>${rows||'<div class="card">No saved games yet.</div>'}<h2>Club games</h2><div class="card">${clubBox('clublist',ui.games?'Refresh club games':'Show club games')}</div>${ui.games&&!ui.games.length?'<p class="mute">Nothing saved to the club yet.</p>':clubRows()}<button class="big" data-a="libclose">← Back</button>`;
 }
+const lastGame=()=>{if(M)return M;try{const k=JSON.parse(localStorage.getItem(KEY));if(k)return k}catch(e){}return Object.values(saved()).sort((a,b)=>b.id-a.id)[0]||null};
+function homeView(){
+  const m=lastGame(),S=m&&m.setup;
+  const opt=(a,icon,title,sub,off)=>`<button data-a="${a}"${off?' disabled':''} style="width:100%;margin-top:10px;min-height:72px;text-align:left${off?';opacity:.5':''}"><b style="font-size:19px">${icon} ${title}</b><div class="mute">${sub}</div></button>`;
+  return `<h1>🏏 Indoor Scorer</h1>`
+    +opt('hnew','🆕','Start a new game','Set up the teams and score from the first ball')
+    +opt('hlast','▶️','Resume the most recent game',m?`${esc(S.teams[0].name)} v ${esc(S.teams[1].name)}${S.date?', '+nice(S.date):''}`:'No games on this phone yet',!m)
+    +opt('lib','📂','Choose another saved game','From this phone, or from the club');
+}
 function push(e){M.events.push(stamp(e,M.events.length));save();render()}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chips=(key,opts)=>'<div class="row">'+opts.map(([v,l])=>`<button data-k="${key}" data-v="${v}" class="${String(D[key])===String(v)?'on':''}">${l}</button>`).join('')+'</div>';
@@ -234,80 +243,9 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const nice=d=>d?new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'';
 const STEPS=['fmt','hn','hp','an','ap','date','toss','sum'];
 const newDraft=()=>({step:'fmt',fmt:'',overs:12,start:200,lbw:false,div:0,teams:[{name:'',players:[]},{name:'',players:[]}],date:'',won:null,chose:null,back:false,err:''});
-function demoTeams(d){
-  d.teams=[{name:'Demo Lions',players:['Ava Ash','Bea Birch','Cara Cedar','Dot Elm','Eve Fir','Fay Gorse']},
-    {name:'Demo Owls',players:['Gia Hazel','Hana Ivy','Isla Juniper','Jo Kale','Kit Larch','Lou Maple']}];
-  return d;
-}
-// a made-up match that stops with one ball left, for trying the end of a game
-function loadDemo(){
-  const d=demoTeams(newDraft());
-  const notes=[{0:'red bat',2:'short sleeves',5:'glasses'},{1:'pink headband',3:'tall, long sleeves'}];
-  M={id:Date.now(),setup:{fmt:'softball',overs:12,start:200,lbw:false,hb:1,first:0,date:today(),won:0,chose:'bat',teams:d.teams.map((t,n)=>({name:t.name,players:t.players,cap:n?0:5,wk:n?4:5,notes:notes[n]}))},events:[]};
-  const add=e=>M.events.push(stamp(e,M.events.length));
-  const B=(o={})=>({t:'ball',d:'ok',off:'bat',net:'none',runs:0,ot:0,w:false,how:'Bowled',who:'s',fld:null,end:'bat',...o});
-  const usual=[B(),B({net:'side'}),B({net:'side',runs:1}),B(),B({runs:1}),B({net:'side'}),B({net:'side',runs:2}),B({net:'b4'}),B({runs:1,ot:1}),B({net:'side'})];
-  // extras and wickets, placed by innings and ball number
-  const special=[
-    {4:B({d:'wd',off:'none'}),9:B({off:'bye',net:'side'}),15:B({w:true,how:'Bowled'}),22:B({net:'b6'}),27:B({d:'nb',net:'b4'}),33:B({off:'lb',net:'side',runs:1}),41:B({w:true,how:'Caught',fld:2}),48:B({d:'wd',off:'none',net:'side'}),55:B({w:true,how:'Run out',runs:1,fld:3,end:'bat'}),63:B({off:'bye',runs:1}),69:B({d:'wd',off:'none'})},
-    {3:B({d:'nb'}),11:B({w:true,how:'Caught',fld:1}),19:B({net:'b4'}),24:B({off:'lb',net:'side'}),31:B({d:'wd',off:'none'}),38:B({w:true,how:'Stumped',fld:5}),44:B({net:'b6'}),52:B({off:'bye',net:'side',runs:1}),58:B({w:true,how:'Hit wicket'}),66:B({d:'nb',off:'bye',net:'side'})}];
-  const pairs=[[0,1],[2,3],[4,5]];
-  for(let n=0;n<2;n++){
-    let k=0,changed=false,penned=false;
-    for(;;){
-      let I=replay(M)[n];
-      if(I.done||(n===1&&I.over===11&&I.legal===5))break;
-      if(I.s===null){const q=pairs[I.over/4];add({t:'pair',s:q[0],ns:q[1]});continue}
-      if(I.bowler===null){
-        const i=I.over%6,wk=M.setup.teams[I.bowl].wk,keeper=i===wk?(wk+5)%6:wk;
-        if(I.keeper!==keeper)add({t:'keeper',i:keeper,n});
-        add({t:'bowler',i});continue}
-      if(n===0&&!changed&&I.over===5&&I.legal===3){add({t:'change',i:2,why:'Hurt finger',n,o:5});changed=true;continue}
-      if(n===0&&!penned&&I.over===9){add({t:'pen',to:1,runs:5,why:'Ball hit kit left on court',n});penned=true}
-      const before=I.over;
-      add({...(special[n][k]||usual[(k*7+n*3)%usual.length])});k++;
-      I=replay(M)[n];
-      if(I.over>before)add({t:'ack'});
-    }
-    if(n===0)add({t:'next'});
-  }
-}
-// the same for hardball: a chase that needs a boundary off the last ball
-function loadDemoHard(){
-  const d=demoTeams(newDraft());
-  M={id:Date.now(),setup:{fmt:'hardball',overs:10,start:0,lbw:true,hb:1,first:0,date:today(),won:0,chose:'bat',teams:d.teams.map((t,n)=>({name:t.name,players:t.players,cap:n?0:5,wk:n?4:5}))},events:[]};
-  const add=e=>M.events.push(stamp(e,M.events.length));
-  const B=(o={})=>({t:'ball',d:'ok',off:'bat',net:'none',runs:0,ot:0,w:false,how:'Bowled',who:'s',fld:null,end:'bat',...o});
-  const usual=[B({net:'side'}),B({net:'side',runs:1}),B(),B({net:'b4'}),B({net:'side'}),B({runs:1}),B({net:'side',runs:1}),B({net:'b6'}),B(),B({net:'side'})];
-  const special=[{6:B({d:'wd',off:'none'}),17:B({w:true,how:'Bowled'}),30:B({w:true,how:'Caught',fld:2}),44:B({w:true,how:'LBW'})},
-    {9:B({d:'nb'}),14:B({w:true,how:'Caught',fld:1}),33:B({w:true,how:'Stumped',fld:5}),47:B({w:true,how:'Run out',runs:1,fld:3})}];
-  for(let n=0;n<2;n++){
-    let k=0;
-    for(;;){
-      let I=replay(M)[n];
-      if(I.done||(n===1&&I.over===9&&I.legal===5))break;
-      if(I.bowler===null){
-        const i=I.over%6,wk=M.setup.teams[I.bowl].wk,keeper=i===wk?(wk+5)%6:wk;
-        if(I.keeper!==keeper)add({t:'keeper',i:keeper,n});
-        add({t:'bowler',i});continue}
-      const before=I.over;
-      add({...(special[n][k]||usual[(k*7+n*3)%usual.length])});k++;
-      if(n===1){
-        const all=replay(M),target=all[0].total,left=59-(all[1].over*6+all[1].legal);
-        // hold the chase just short, so it comes down to the last ball
-        if(all[1].total>target-3){M.events.pop();add(B())}
-        else if(target-3-all[1].total>left*3){M.events.pop();add(B({net:'b6'}))}
-      }
-      I=replay(M)[n];
-      if(I.over>before)add({t:'ack'});
-    }
-    if(n===0)add({t:'next'});
-  }
-}
 const toss=(T,w)=>T.won==null?'':esc(w.teams[T.won].name)+' won the toss and chose to '+T.chose;
 function setupView(){
-  const test=typeof testTeams==='function';
-  if(!ui.w||(test&&!ui.w.fmt&&!ui.w.teams.some(t=>t.name)))ui.w=test?testTeams(newDraft()):newDraft();
+  if(!ui.w)ui.w=newDraft();
   const w=ui.w,k=w.step,side=k[0]==='h'?0:1,T=w.teams[side],label=side?'Away':'Home';
   const choice=(act,v,text,on)=>`<button data-w="${act}" data-v="${v}" class="${on?'on':''}" style="min-height:56px;font-size:18px">${text}</button>`;
   const role=(t,p)=>(t.cap===p?' *':'')+(t.wk===p?' †':'');
@@ -340,8 +278,7 @@ function setupView(){
     <button class="big" data-w="go">Start game</button>`;
   }
   if(next)h+=`<button class="big" data-w="next">${next}</button>`;
-  if(k==='fmt')h+=`<button data-a="lib" style="width:100%;margin-top:10px">📂 Saved games</button>`;
-  if(k==='fmt')h+=`<button data-w="demo" style="width:100%;margin-top:10px">Load softball demo (one ball left)</button><button data-w="demohard" style="width:100%;margin-top:6px">Load hardball demo (one ball left)</button>`;
+  if(k==='fmt')h+=`<button data-a="home" style="width:100%;margin-top:10px">← Back to start</button>`;
   h+=`<div class="warn">${esc(w.err)}</div></div>`;
   if(k!=='fmt')h+=`<button data-w="back" style="width:100%">← Back</button>`;
   return h;
@@ -371,7 +308,6 @@ function wizard(act,v){
   else if(act==='role'){T[!T.cap?'cap':'wk']=T.players[+v]}
   else if(act==='drop'){const [old]=T.players.splice(+v,1);if(T.cap===old)T.cap='';if(T.wk===old)T.wk='';keep();render();const f=document.getElementById('name');f.value=old;f.focus();return}
   else if(act==='goto'){w.step=v;w.back=true}
-  else if(act==='demo'||act==='demohard'){(act==='demo'?loadDemo:loadDemoHard)();ui.w=null;fresh();save();keep();render();scrollTo(0,0);return}
   else if(act==='back'){w.step=w.back?'sum':STEPS[i-1];w.back=false}
   else if(act==='next'){
     if(w.step==='fmt'&&(!Number.isInteger(w.overs)||w.overs<1||(w.fmt==='softball'&&w.overs%3)))w.err=w.fmt==='softball'?'Softball overs must divide into three pairs.':'Enter a number of overs.';
@@ -884,11 +820,17 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if(window.claude&&window.claude.use)window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{});
 
 function render(){
-  document.getElementById('app').innerHTML=ui.lib?libView():M&&ui.doc?docView(M.setup,replay(M)):M?(ui.fix?fixView():matchView())+(ui.feat?featureBox():ui.pen?penaltyBox():''):setupView();
+  document.getElementById('app').innerHTML=ui.lib?libView():ui.home?homeView():M&&ui.doc?docView(M.setup,replay(M)):M?(ui.fix?fixView():matchView())+(ui.feat?featureBox():ui.pen?penaltyBox():''):setupView();
 }
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.a==='lib'){if(!M){readFields();keep()}ui.lib=true;ui.del=null;render();scrollTo(0,0);return}
+  if(b.dataset.a==='lib'){if(!M&&!ui.home){readFields();keep()}ui.lib=true;ui.del=null;render();scrollTo(0,0);return}
+  if(b.dataset.a==='home'){readFields();keep();ui.home=true;render();scrollTo(0,0);return}
+  if(ui.home&&!ui.lib){
+    if(b.dataset.a==='hnew'){M=null;P=null;ui={confirmNew:false,msg:''};fresh();keep();render();scrollTo(0,0)}
+    else if(b.dataset.a==='hlast'){const m=lastGame();if(m){M=m;ui={confirmNew:false,msg:''};fresh();P=null;save();render();scrollTo(0,0)}}
+    return;
+  }
   if(ui.lib){
     if(b.dataset.a==='clublist'){try{ui.games=(await club('/games')).games;ui.club=''}catch(e){ui.club=e.message}render();return}
     if(b.dataset.club){try{const m=await clubOpen(b.dataset.club);M=m;ui={confirmNew:false,msg:''};fresh();P=null;save();scrollTo(0,0)}catch(e){ui.club=e.message}render();return}
@@ -1016,12 +958,13 @@ document.addEventListener('click',async ev=>{
   }
 });
 document.addEventListener('input',ev=>{const d=ev.target.dataset.note;if(!M||!d)return;const [t,i]=d.split('.').map(Number);setNote(t,i,ev.target.value.trim())});
-document.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||M||ev.target.tagName!=='INPUT')return;ev.preventDefault();wizard(ev.target.id==='name'&&ui.w.step[1]==='p'?'add':'next')});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||M||ui.home||ui.lib||ev.target.tagName!=='INPUT')return;ev.preventDefault();wizard(ev.target.id==='name'&&ui.w.step[1]==='p'?'add':'next')});
 document.addEventListener('change',ev=>{const s=ev.target;if(M&&s.dataset.keeper!==undefined&&s.value!==''){const inns=replay(M);push({t:'keeper',i:+s.value,n:inns[inns.length-1].n});return}
   if(M&&s.dataset.over!==undefined){const [n,o]=s.dataset.over.split('.').map(Number);setBowler(n,o,+s.value);return}if(M&&s.dataset.end){P=null;fresh();push({t:'batter',end:s.dataset.end,idx:+s.value})}});
 try{M=JSON.parse(localStorage.getItem(KEY))}catch(e){saveOK=false}
 try{ui.w=JSON.parse(localStorage.getItem(KEY+'-new'))}catch(e){}
 if(M){M.events.forEach((e,i)=>stamp(e,i));save()}
+ui.home=true;
 render();
 </script>
 </body>
