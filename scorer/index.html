@@ -230,7 +230,7 @@ const lastGame=()=>{if(M)return M;try{const k=JSON.parse(localStorage.getItem(KE
 function homeView(){
   const m=lastGame(),S=m&&m.setup;
   const opt=(a,icon,title,sub,off)=>`<button data-a="${a}"${off?' disabled':''} style="width:100%;margin-top:10px;min-height:72px;text-align:left${off?';opacity:.5':''}"><b style="font-size:19px">${icon} ${title}</b><div class="mute">${sub}</div></button>`;
-  return `<h1>🏏 Indoor Scorer</h1>`
+  return `<p style="margin:0 0 6px"><a href="https://nortonoakescricket.github.io/" style="color:inherit;font-weight:700">‹ Home</a></p><h1>🏏 Indoor Scorer</h1>`
     +opt('hnew','🆕','Start a new game','Set up the teams and score from the first ball')
     +opt('hlast','▶️','Resume the most recent game',m?`${esc(S.teams[0].name)} v ${esc(S.teams[1].name)}${S.date?', '+nice(S.date):''}`:'No games on this phone yet',!m)
     +opt('lib','📂','Choose another saved game','From this phone, or from the club');
