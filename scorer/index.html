@@ -171,6 +171,19 @@ function stamp(e,at){
 }
 // every match is also kept in a list on this phone, so it can be opened again
 const SAVED='indoor-lite-saved';
+// squads: player names kept on this phone only, never in the page itself
+const SQUADS='indoor-lite-squads';
+const squads=()=>{let q={};try{q=JSON.parse(localStorage.getItem(SQUADS))||{}}catch(e){}return {softball:q.softball||[],hardball:q.hardball||[]}};
+const saveSquads=q=>{try{localStorage.setItem(SQUADS,JSON.stringify(q));return true}catch(e){return false}};
+const names=l=>{const out=[];for(const x of l){const n=String(x).replace(/[<>]/g,'').trim().slice(0,40);if(n&&!out.some(o=>o.toLowerCase()===n.toLowerCase()))out.push(n)}return out};
+const squadLink=()=>location.origin+location.pathname+'#squads='+encodeURIComponent(JSON.stringify(squads()));
+// a shared squad link adds its names to this phone; it never removes any
+function takeSquadLink(){
+  if(!location.hash.startsWith('#squads='))return;
+  try{const got=JSON.parse(decodeURIComponent(location.hash.slice(8))),q=squads();for(const f of ['softball','hardball'])q[f]=names([...q[f],...(Array.isArray(got[f])?got[f]:[])]);ui.sqMsg=saveSquads(q)?'Squads loaded onto this phone.':'Could not save the squads on this phone.'}
+  catch(e){ui.sqMsg='That squad link is incomplete.'}
+  history.replaceState(null,'',location.pathname+location.search);
+}
 // club saving: the relay's web address (not a secret). The passcode is typed by each scorer and kept on their phone.
 const CLUB_URL='https://scorer-relay.nocc-calendar.workers.dev';
 const CODE='indoor-lite-code';
@@ -230,7 +243,7 @@ const lastGame=()=>{if(M)return M;try{const k=JSON.parse(localStorage.getItem(KE
 function homeView(){
   const m=lastGame(),S=m&&m.setup;
   const opt=(a,icon,title,sub,off)=>`<button data-a="${a}"${off?' disabled':''} style="width:100%;margin-top:10px;min-height:72px;text-align:left${off?';opacity:.5':''}"><b style="font-size:19px">${icon} ${title}</b><div class="mute">${sub}</div></button>`;
-  return `<p style="margin:0 0 6px"><a href="https://nortonoakescricket.github.io/" style="color:inherit;font-weight:700">‹ Home</a></p><h1>🏏 Indoor Scorer</h1>`
+  return `<p style="margin:0 0 6px"><a href="https://nortonoakescricket.github.io/" style="color:inherit;font-weight:700">‹ Home</a></p><h1>🏏 Indoor Scorer</h1>`+(ui.sqMsg?`<div class="mute">${esc(ui.sqMsg)}</div>`:'')
     +opt('hnew','🆕','Start a new game','Set up the teams and score from the first ball')
     +opt('hlast','▶️','Resume the most recent game',m?`${esc(S.teams[0].name)} v ${esc(S.teams[1].name)}${S.date?', '+nice(S.date):''}`:'No games on this phone yet',!m)
     +opt('lib','📂','Choose another saved game','From this phone, or from the club');
@@ -247,6 +260,7 @@ const toss=(T,w)=>T.won==null?'':esc(w.teams[T.won].name)+' won the toss and cho
 function setupView(){
   if(!ui.w)ui.w=newDraft();
   const w=ui.w,k=w.step,side=k[0]==='h'?0:1,T=w.teams[side],label=side?'Away':'Home';
+  if(ui.sq&&(k==='hp'||k==='ap'))return `<h1>${w.fmt==='softball'?'Softball':'Hardball'} squad</h1><div class="card"><div class="mute">One name per line. Kept on this phone.</div><textarea id="sqlist" rows="12" autocapitalize="words" style="width:100%;font:inherit">${esc(squads()[w.fmt].join('\n'))}</textarea><button class="big" data-sq="save">Save squad</button><button data-sq="link" style="width:100%;margin-top:6px">Copy squad link for another phone</button><div class="mute">${esc(ui.sqMsg||'')}</div><input id="squrl" readonly hidden style="width:100%"></div><button data-sq="close" style="width:100%">← Back to players</button>`;
   const choice=(act,v,text,on)=>`<button data-w="${act}" data-v="${v}" class="${on?'on':''}" style="min-height:56px;font-size:18px">${text}</button>`;
   const role=(t,p)=>(t.cap===p?' *':'')+(t.wk===p?' †':'');
   const list=t=>t.players.map((p,i)=>`${i+1}. ${esc(p)}${role(t,p)}`).join('<br>');
@@ -260,6 +274,7 @@ function setupView(){
     const n=T.players.length,ask=!T.cap?'cap':!T.wk?'wk':'';
     h+=`<b style="font-size:20px">${esc(T.name)}: ${ask==='cap'?'select captain':ask==='wk'?'select wicketkeeper':n<6?'player '+(n+1)+' of 6':'all six picked'}</b>`;
     if(ask&&n)h+=`<div class="row" style="margin-top:6px">${T.players.map((p,x)=>ask==='wk'&&p===T.cap?`<button data-w="role" data-v="${x}">${esc(p)} (captain) keeps too</button>`:`<button data-w="role" data-v="${x}">${esc(p)}</button>`).join('')}</div>`;
+    if(n<6){const have=T.players.map(p=>p.toLowerCase()),q=squads()[w.fmt]||[];h+=`<h2>${w.fmt==='softball'?'Softball':'Hardball'} squad${q.length?' (tap to add)':''}</h2><div class="row" style="flex-wrap:wrap">${q.map((p,x)=>have.includes(p.toLowerCase())?'':`<button data-sq="pick" data-v="${x}" style="flex:1 0 30%">${esc(p)}</button>`).join('')}</div><button data-sq="edit" style="width:100%;margin-top:6px">👥 ${q.length?'Edit':'Set up'} squad</button>`}
     if(n<6)h+=`<input id="name" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="${ask==='cap'?"Captain's name":ask==='wk'?"Wicketkeeper's name":'Player name'}" style="margin-top:6px"><button class="big" data-w="add">${ask==='cap'?'Add captain':ask==='wk'?'Add wicketkeeper':'Add player'}</button>`;
     if(n)h+=`<h2>Selected (tap to change)</h2><div class="row" style="flex-direction:column">${T.players.map((p,i)=>`<button data-w="drop" data-v="${i}" style="text-align:left">${i+1}. ${esc(p)}${role(T,p)} <span style="float:right">✕</span></button>`).join('')}</div>`;
     if(n===6&&!ask)next='Next';
@@ -825,6 +840,15 @@ function render(){
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.a==='lib'){if(!M&&!ui.home){readFields();keep()}ui.lib=true;ui.del=null;render();scrollTo(0,0);return}
+  if(b.dataset.sq){
+    const w=ui.w,act=b.dataset.sq;
+    if(act==='pick'){const n=squads()[w.fmt][+b.dataset.v],box=document.getElementById('name');if(n&&box){box.value=n;wizard('add')}return}
+    if(act==='edit'){ui.sq=true;ui.sqMsg=''}
+    else if(act==='close'){ui.sq=false}
+    else if(act==='save'){const q=squads();q[w.fmt]=names(document.getElementById('sqlist').value.split('\n'));if(saveSquads(q))ui.sq=false;else ui.sqMsg='Could not save on this phone.'}
+    else if(act==='link'){const u=squadLink(),box=document.getElementById('squrl');try{await navigator.clipboard.writeText(u);ui.sqMsg='Link copied. It holds the saved names, so send it only to scorers.';render()}catch(e){box.hidden=false;box.value=u;box.select()}return}
+    render();return;
+  }
   if(b.dataset.a==='home'){readFields();keep();ui.home=true;render();scrollTo(0,0);return}
   if(ui.home&&!ui.lib){
     if(b.dataset.a==='hnew'){M=null;P=null;ui={confirmNew:false,msg:''};fresh();keep();render();scrollTo(0,0)}
@@ -965,6 +989,7 @@ try{M=JSON.parse(localStorage.getItem(KEY))}catch(e){saveOK=false}
 try{ui.w=JSON.parse(localStorage.getItem(KEY+'-new'))}catch(e){}
 if(M){M.events.forEach((e,i)=>stamp(e,i));save()}
 ui.home=true;
+takeSquadLink();
 render();
 </script>
 </body>
