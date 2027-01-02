@@ -173,9 +173,15 @@ function stamp(e,at){
 const SAVED='indoor-lite-saved';
 // squads: player names kept on this phone only, never in the page itself
 const SQUADS='indoor-lite-squads';
+// made-up teams and players for trying the scorer out; no real people
+const MADE_UP={softball:{'Bramble Comets':['Amy Bouncer','Bella Yorker','Cara Googly','Daisy Wicket','Erin Crease','Freya Bails','Gina Stumps','Holly Boundary'],
+  'Willow Rockets':['Isla Seamer','Jess Spinner','Kira Sweep','Lola Drive','Megan Glance','Nina Maiden','Orla Slip','Poppy Gully']},
+ hardball:{'Meadow Falcons':['Ruby Cutter','Sadie Flipper','Tess Doosra','Una Beamer','Violet Hook','Willa Pull','Xena Nick','Yasmin Edge'],
+  'Hollow Tigers':['Ava Legbye','Bea Noball','Cleo Square','Dot Cover','Evie Point','Fern Mid','Greta Long','Hope Fine']}};
 const squads=()=>{let q={};try{q=JSON.parse(localStorage.getItem(SQUADS))||{}}catch(e){}return {softball:q.softball||[],hardball:q.hardball||[]}};
 const saveSquads=q=>{try{localStorage.setItem(SQUADS,JSON.stringify(q));return true}catch(e){return false}};
 const names=l=>{const out=[];for(const x of l){const n=String(x).replace(/[<>]/g,'').trim().slice(0,40);if(n&&!out.some(o=>o.toLowerCase()===n.toLowerCase()))out.push(n)}return out};
+const squadFor=(fmt,team)=>MADE_UP[fmt]?.[team]||squads()[fmt]||[];
 const squadLink=()=>location.origin+location.pathname+'#squads='+encodeURIComponent(JSON.stringify(squads()));
 // a shared squad link adds its names to this phone; it never removes any
 function takeSquadLink(){
@@ -269,12 +275,12 @@ function setupView(){
     h+=`<b style="font-size:20px">Which format?</b><div class="row" style="margin-top:6px">${choice('fmt','softball','Softball',w.fmt==='softball')}${choice('fmt','hardball','Hardball',w.fmt==='hardball')}</div>`;
     if(w.fmt){h+=`<h2>Overs per innings</h2><input id="overs" type="number" inputmode="numeric" min="1" value="${w.overs}">${w.fmt==='softball'?`<h2>Starting score</h2><input id="start" type="number" inputmode="numeric" value="${w.start}">`:''}${w.fmt==='softball'?`<h2>Division</h2><div class="row">${[1,2,3,4,5,0].map(d=>choice('div',d,d||'Other',(w.div||0)===d)).join('')}</div><div class="mute">Sets LBW. Division 4 also caps the final over at 9 balls.</div>`:''}<h2>LBW</h2><div class="row">${choice('lbw','','Off',!w.lbw)}${choice('lbw','1','On (higher leagues)',w.lbw)}</div>`;next='Next'}
   }else if(k==='hn'||k==='an'){
-    h+=`<b style="font-size:20px">${label} team name?</b><input id="name" autocomplete="off" value="${esc(T.name)}" style="margin-top:6px">`;next='Next';
+    h+=`<b style="font-size:20px">${label} team name?</b><input id="name" autocomplete="off" value="${esc(T.name)}" style="margin-top:6px"><h2>Or pick a made-up team</h2><div class="row" style="flex-wrap:wrap">${Object.keys(MADE_UP[w.fmt]||{}).filter(n=>!side||n!==w.teams[0].name).map(n=>`<button data-team="${n}" style="flex:1 0 45%">${n}</button>`).join('')}</div>`;next='Next';
   }else if(k==='hp'||k==='ap'){
     const n=T.players.length,ask=!T.cap?'cap':!T.wk?'wk':'';
     h+=`<b style="font-size:20px">${esc(T.name)}: ${ask==='cap'?'select captain':ask==='wk'?'select wicketkeeper':n<6?'player '+(n+1)+' of 6':'all six picked'}</b>`;
     if(ask&&n)h+=`<div class="row" style="margin-top:6px">${T.players.map((p,x)=>ask==='wk'&&p===T.cap?`<button data-w="role" data-v="${x}">${esc(p)} (captain) keeps too</button>`:`<button data-w="role" data-v="${x}">${esc(p)}</button>`).join('')}</div>`;
-    if(n<6){const have=T.players.map(p=>p.toLowerCase()),q=squads()[w.fmt]||[];h+=`<h2>${w.fmt==='softball'?'Softball':'Hardball'} squad${q.length?' (tap to add)':''}</h2><div class="row" style="flex-wrap:wrap">${q.map((p,x)=>have.includes(p.toLowerCase())?'':`<button data-sq="pick" data-v="${x}" style="flex:1 0 30%">${esc(p)}</button>`).join('')}</div><button data-sq="edit" style="width:100%;margin-top:6px">👥 ${q.length?'Edit':'Set up'} squad</button>`}
+    if(n<6){const have=T.players.map(p=>p.toLowerCase()),made=MADE_UP[w.fmt]?.[T.name],q=squadFor(w.fmt,T.name);h+=`<h2>${made?'Made-up players':(w.fmt==='softball'?'Softball':'Hardball')+' squad'}${q.length?' (tap to add)':''}</h2><div class="row" style="flex-wrap:wrap">${q.map((p,x)=>have.includes(p.toLowerCase())?'':`<button data-sq="pick" data-v="${x}" style="flex:1 0 30%">${esc(p)}</button>`).join('')}</div>${made?'':`<button data-sq="edit" style="width:100%;margin-top:6px">👥 ${q.length?'Edit':'Set up'} squad</button>`}`}
     if(n<6)h+=`<input id="name" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="${ask==='cap'?"Captain's name":ask==='wk'?"Wicketkeeper's name":'Player name'}" style="margin-top:6px"><button class="big" data-w="add">${ask==='cap'?'Add captain':ask==='wk'?'Add wicketkeeper':'Add player'}</button>`;
     if(n)h+=`<h2>Selected (tap to change)</h2><div class="row" style="flex-direction:column">${T.players.map((p,i)=>`<button data-w="drop" data-v="${i}" style="text-align:left">${i+1}. ${esc(p)}${role(T,p)} <span style="float:right">✕</span></button>`).join('')}</div>`;
     if(n===6&&!ask)next='Next';
@@ -840,9 +846,10 @@ function render(){
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.a==='lib'){if(!M&&!ui.home){readFields();keep()}ui.lib=true;ui.del=null;render();scrollTo(0,0);return}
+  if(b.dataset.team){const box=document.getElementById('name');if(box){box.value=b.dataset.team;wizard('next')}return}
   if(b.dataset.sq){
     const w=ui.w,act=b.dataset.sq;
-    if(act==='pick'){const n=squads()[w.fmt][+b.dataset.v],box=document.getElementById('name');if(n&&box){box.value=n;wizard('add')}return}
+    if(act==='pick'){const n=squadFor(w.fmt,w.teams[w.step[0]==='h'?0:1].name)[+b.dataset.v],box=document.getElementById('name');if(n&&box){box.value=n;wizard('add')}return}
     if(act==='edit'){ui.sq=true;ui.sqMsg=''}
     else if(act==='close'){ui.sq=false}
     else if(act==='save'){const q=squads();q[w.fmt]=names(document.getElementById('sqlist').value.split('\n'));if(saveSquads(q))ui.sq=false;else ui.sqMsg='Could not save on this phone.'}
